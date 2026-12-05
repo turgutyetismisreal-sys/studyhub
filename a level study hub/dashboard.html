@@ -1,0 +1,672 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | StudyHub</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-stat {
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .dashboard-stat h2 {
+            font-size: 36px;
+            color: #38bdf8;
+            margin: 15px 0;
+        }
+
+        .dashboard-stat p {
+            color: #94a3b8;
+        }
+
+        .topic-row {
+            background: #0f172a;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        .topic-heading {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .dashboard-track {
+            height: 18px;
+            background: #334155;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .dashboard-bar {
+            height: 100%;
+            border-radius: 20px;
+            transition: width 0.5s;
+        }
+
+        .recommendation {
+            background: #0f172a;
+            border-left: 4px solid #38bdf8;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .recommendation a {
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .dashboard-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .score-good {
+            color: #4ade80;
+        }
+
+        .score-medium {
+            color: #facc15;
+        }
+
+        .score-low {
+            color: #f87171;
+        }
+
+    </style>
+</head>
+
+<body class="dashboard-page">
+
+<nav>
+
+    <h2>
+        <a href="index.html" class="logo">StudyHub.</a>
+    </h2>
+
+    <div>
+        <a href="chemistry.html">Chemistry</a>
+        <a href="chemistry-papers.html">Past Papers</a>
+        <a href="search.html">Search</a>
+        <a href="dashboard.html">Dashboard</a>
+    </div>
+
+</nav>
+
+<header>
+
+    <h1>Performance Dashboard</h1>
+
+    <p>
+        Track your quiz results, revision progress
+        and examination preparation.
+    </p>
+
+</header>
+
+<main class="lesson">
+
+    <h2>Performance Overview</h2>
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-stat">
+            <p>Quiz Average</p>
+            <h2 id="quizAverage">—</h2>
+            <p>All recorded attempts</p>
+        </div>
+
+        <div class="dashboard-stat">
+            <p>Quizzes Completed</p>
+            <h2 id="quizCount">0</h2>
+            <p>Total attempts</p>
+        </div>
+
+        <div class="dashboard-stat">
+            <p>Flashcard Mastery</p>
+            <h2 id="flashcardMastery">0%</h2>
+            <p id="flashcardDetails">0 / 40 cards</p>
+        </div>
+
+        <div class="dashboard-stat">
+            <p>Past Papers</p>
+            <h2 id="paperCount">0</h2>
+            <p>Papers completed</p>
+        </div>
+
+        <div class="dashboard-stat">
+            <p>Revision Progress</p>
+            <h2 id="revisionProgress">0%</h2>
+            <p id="revisionDetails">0 / 14 days</p>
+        </div>
+
+    </div>
+
+    <div class="note">
+
+        <h2>Chemistry Topic Performance</h2>
+
+        <p>Based on your latest recorded quiz result for each topic.</p>
+
+        <div id="topicPerformance"></div>
+
+    </div>
+
+    <div class="note">
+
+        <h2>Recommended Revision</h2>
+
+        <div id="recommendations"></div>
+
+    </div>
+
+    <div class="note">
+
+        <h2>Quiz Score History</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Topic</th>
+                    <th>Score</th>
+                    <th>Percentage</th>
+                </tr>
+            </thead>
+
+            <tbody id="historyTable"></tbody>
+
+        </table>
+
+    </div>
+
+    <div class="note">
+
+        <h2>Quick Actions</h2>
+
+        <div class="dashboard-actions">
+
+    <a class="button" href="chemistry-mistakes.html">
+        Mistake Notebook
+    </a>
+
+    <a class="button" href="chemistry-flashcards.html#spaced-repetition">
+        Spaced Repetition
+    </a>
+
+    <a class="button" href="chemistry-unit1.html">
+        Continue Studying
+    </a>
+                Review Flashcards
+            </a>
+
+            <a class="button" href="chemistry-papers.html">
+                Solve Past Papers
+            </a>
+
+            <a class="button" href="chemistry-revision.html">
+                Revision Centre
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="note">
+
+        <h2>Study Statistics</h2>
+
+        <p>
+            Your progress is stored locally in your browser.
+            These statistics are revision indicators, not predicted grades.
+        </p>
+
+        <p id="storageStatus"></p>
+
+        <button type="button" onclick="resetQuizHistory()">
+            Reset Quiz History
+        </button>
+
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 A-Level Study Hub</p>
+</footer>
+
+<script>
+
+const topics = [
+
+    { id: 1, name: "Amount of Substance" },
+    { id: 2, name: "Atomic Structure" },
+    { id: 3, name: "Bonding and Structure" },
+    { id: 4, name: "Organic Chemistry and Alkanes" },
+    { id: 5, name: "Alkenes" }
+
+];
+
+function readStorage(key, fallback) {
+
+    try {
+
+        const value = localStorage.getItem(key);
+
+        return value === null
+            ? fallback
+            : JSON.parse(value);
+
+    } catch (error) {
+
+        document.getElementById("storageStatus").textContent =
+            "Some saved data could not be accessed.";
+
+        return fallback;
+
+    }
+
+}
+
+let quizHistory = readStorage(
+    "studyhub_quiz_history", []
+);
+
+if (!Array.isArray(quizHistory)) {
+    quizHistory = [];
+}
+
+quizHistory = quizHistory.filter(result =>
+    result &&
+    Number.isInteger(result.topic) &&
+    result.topic >= 2 &&
+    result.topic <= 5 &&
+    Number.isFinite(result.score) &&
+    Number.isFinite(result.total) &&
+    result.total > 0 &&
+    result.score >= 0 &&
+    result.score <= result.total
+);
+
+let flashcardStatus = readStorage(
+    "studyhub_chemistry_flashcards", {}
+);
+
+if (!flashcardStatus || typeof flashcardStatus !== "object") {
+    flashcardStatus = {};
+}
+
+let completedPapers = readStorage(
+    "studyhub_completed_papers", []
+);
+
+let completedDays = readStorage(
+    "studyhub_chemistry_unit1_progress", []
+);
+
+if (!Array.isArray(completedPapers)) {
+    completedPapers = [];
+}
+
+if (!Array.isArray(completedDays)) {
+    completedDays = [];
+}
+
+function getPercentage(result) {
+
+    return Math.round(
+        result.score / result.total * 100
+    );
+
+}
+
+function getLatestResult(topicId) {
+
+    return [...quizHistory].reverse().find(
+        result => result.topic === topicId
+    );
+
+}
+
+function updateOverview() {
+
+    const quizCount = quizHistory.length;
+
+    const average = quizCount
+        ? Math.round(
+            quizHistory.reduce(
+                (sum, result) =>
+                    sum + result.score / result.total * 100,
+                0
+            ) / quizCount
+        ) + "%"
+        : "—";
+
+    const mastered = Array.from(
+        { length: 40 },
+        (_, index) => index + 1
+    ).filter(
+        id => flashcardStatus[id] === "known"
+    ).length;
+
+    const days = new Set(
+        completedDays.filter(
+            day => Number.isInteger(day) &&
+                   day >= 0 &&
+                   day < 14
+        )
+    ).size;
+
+    document.getElementById("quizAverage").textContent =
+        average;
+
+    document.getElementById("quizCount").textContent =
+        quizCount;
+
+    document.getElementById("flashcardMastery").textContent =
+        Math.round(mastered / 40 * 100) + "%";
+
+    document.getElementById("flashcardDetails").textContent =
+        `${mastered} / 40 cards`;
+
+    document.getElementById("paperCount").textContent =
+        new Set(completedPapers).size;
+
+    document.getElementById("revisionProgress").textContent =
+        Math.round(days / 14 * 100) + "%";
+
+    document.getElementById("revisionDetails").textContent =
+        `${days} / 14 days`;
+
+}
+
+function getScoreColour(score) {
+
+    if (score >= 80) return "#22c55e";
+
+    if (score >= 60) return "#eab308";
+
+    return "#ef4444";
+
+}
+
+function displayTopicPerformance() {
+
+    const container =
+        document.getElementById("topicPerformance");
+
+    container.innerHTML = "";
+
+    topics.forEach(topic => {
+
+        const latest = getLatestResult(topic.id);
+
+        const percentage = latest
+            ? getPercentage(latest)
+            : 0;
+
+        const label = latest
+            ? percentage + "%"
+            : topic.id === 1
+                ? "No scored quiz yet"
+                : "Not attempted";
+
+        const row = document.createElement("div");
+
+        row.className = "topic-row";
+
+        row.innerHTML = `
+
+            <div class="topic-heading">
+
+                <strong>
+                    Topic ${topic.id} — ${topic.name}
+                </strong>
+
+                <span>${label}</span>
+
+            </div>
+
+            <div class="dashboard-track">
+
+                <div class="dashboard-bar"
+                     style="width:${percentage}%;
+                     background:${getScoreColour(percentage)};">
+                </div>
+
+            </div>
+
+            <p style="margin-top:15px;">
+
+                <a class="button"
+                   href="chemistry-topic${topic.id}.html">
+
+                    Revise Topic
+
+                </a>
+
+            </p>
+
+        `;
+
+        container.appendChild(row);
+
+    });
+
+}
+
+function displayRecommendations() {
+
+    const container =
+        document.getElementById("recommendations");
+
+    const attemptedTopics = topics.map(topic => {
+
+        const latest = getLatestResult(topic.id);
+
+        return {
+
+            ...topic,
+
+            score: latest
+                ? getPercentage(latest)
+                : null
+
+        };
+
+    })
+    .filter(topic => topic.score !== null)
+    .sort((a, b) => a.score - b.score);
+
+    if (attemptedTopics.length === 0) {
+
+        container.innerHTML = `
+
+            <div class="recommendation">
+
+                <h3>Start Your First Quiz</h3>
+
+                <p>
+                    Complete a scored quiz to receive
+                    recommendations based on your results.
+                </p>
+
+                <a class="button"
+                   href="chemistry-topic2.html">
+                    Start Studying
+                </a>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+    const weakest = attemptedTopics[0];
+
+    container.innerHTML = `
+
+        <div class="recommendation">
+
+            <h3>Lowest Latest Quiz Score</h3>
+
+            <p>
+                Topic ${weakest.id} — ${weakest.name}
+            </p>
+
+            <p>
+                Latest Score: ${weakest.score}%
+            </p>
+
+            <p>
+                ${
+                    weakest.score < 80
+                    ? "Review this topic and practise the questions you answered incorrectly."
+                    : "Maintain your understanding with additional exam-style questions."
+                }
+            </p>
+
+            <a class="button"
+               href="chemistry-topic${weakest.id}.html">
+                Revise This Topic
+            </a>
+
+        </div>
+
+    `;
+
+}
+
+function displayHistory() {
+
+    const table =
+        document.getElementById("historyTable");
+
+    table.innerHTML = "";
+
+    if (quizHistory.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="4">
+                    No quiz results recorded yet.
+                </td>
+            </tr>
+        `;
+
+        return;
+
+    }
+
+    [...quizHistory].reverse().forEach(result => {
+
+        const topic = topics.find(
+            item => item.id === result.topic
+        );
+
+        const percentage = getPercentage(result);
+
+        const row = document.createElement("tr");
+
+        const values = [
+
+            new Date(result.date).toLocaleDateString("en-GB"),
+
+            topic ? topic.name : "Unknown Topic",
+
+            `${result.score}/${result.total}`,
+
+            percentage + "%"
+
+        ];
+
+        values.forEach((value, index) => {
+
+            const cell = document.createElement("td");
+
+            cell.textContent = value;
+
+            if (index === 3) {
+
+                cell.style.color =
+                    getScoreColour(percentage);
+
+            }
+
+            row.appendChild(cell);
+
+        });
+
+        table.appendChild(row);
+
+    });
+
+}
+
+function resetQuizHistory() {
+
+    if (!confirm("Delete all recorded quiz results?")) {
+        return;
+    }
+
+    try {
+
+        localStorage.removeItem("studyhub_quiz_history");
+
+        quizHistory = [];
+
+        updateOverview();
+
+        displayTopicPerformance();
+
+        displayRecommendations();
+
+        displayHistory();
+
+    } catch (error) {
+
+        document.getElementById("storageStatus").textContent =
+            "Quiz history could not be deleted.";
+
+    }
+
+}
+
+updateOverview();
+
+displayTopicPerformance();
+
+displayRecommendations();
+
+displayHistory();
+
+</script>
+
+</body>
+</html>
