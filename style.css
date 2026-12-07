@@ -3759,9 +3759,233 @@ html {
     }
 
 }
+/* =====================================
+   AMOUNTS OF SUBSTANCE VISUALS
+===================================== */
 
+.calculation-visuals .calculation-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
 
+.calculation-visuals .calculation-card {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 22px;
+    min-width: 0;
+}
 
+.calculation-visuals .calculation-card h3 {
+    color: #e2e8f0;
+    text-align: center;
+    font-size: 19px;
+    margin-top: 0;
+}
 
+.calculation-visuals .calculation-card p {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.7;
+}
 
+.calculation-visuals .calc-equation {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    color: #93c5fd;
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+    padding: 16px;
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
 
+/* FORMULA TRIANGLES */
+
+.calculation-visuals .formula-triangle {
+    width: 140px;
+    height: 125px;
+    margin: 20px auto;
+    background: #1d4ed8;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    display: flex;
+    flex-direction: column;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.calculation-visuals .formula-triangle > div:first-child {
+    height: 65px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #93c5fd;
+}
+
+.calculation-visuals .formula-triangle > div:last-child {
+    display: flex;
+    flex: 1;
+    align-items: stretch;
+}
+
+.calculation-visuals .formula-triangle span {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+}
+
+.calculation-visuals .formula-triangle span:first-child {
+    border-right: 2px solid #93c5fd;
+}
+
+/* WORKED EXAMPLES */
+
+.calculation-visuals .worked-calculation {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-left: 4px solid #38bdf8;
+    border-radius: 12px;
+    padding: 24px;
+    margin: 20px 0;
+}
+
+.calculation-visuals .worked-calculation h3 {
+    margin-top: 0;
+}
+
+.calculation-visuals .calculation-answer {
+    background: #052e16;
+    border: 1px solid #166534;
+    color: #86efac;
+    font-weight: bold;
+    font-size: 20px;
+    text-align: center;
+    padding: 18px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+/* CALCULATION FLOWCHART */
+
+.calculation-visuals .calculation-flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.calculation-visuals .calculation-flow div {
+    box-sizing: border-box;
+    background: #172554;
+    border: 1px solid #1d4ed8;
+    border-radius: 10px;
+    color: #bfdbfe;
+    padding: 18px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.calculation-visuals .calculation-flow span {
+    color: #38bdf8;
+    font-size: 25px;
+}
+
+/* MOLE CALCULATOR */
+
+.calculation-visuals .mole-calculator {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 28px;
+    margin: 25px 0;
+}
+
+.calculation-visuals .mole-calculator h3 {
+    margin-top: 0;
+}
+
+.calculation-visuals .mole-calculator label {
+    display: block;
+    color: #cbd5e1;
+    font-size: 15px;
+    margin: 18px 0 8px;
+}
+
+.calculation-visuals .mole-calculator input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 14px;
+    background: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+}
+
+.calculation-visuals .mole-calculator input:focus {
+    outline: 2px solid #38bdf8;
+}
+
+.calculation-visuals .mole-calculator button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.calculation-visuals .mole-calculator button:hover {
+    background: #1d4ed8;
+}
+
+.calculation-visuals .calculator-result {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    color: #93c5fd;
+    font-size: 19px;
+    padding: 20px;
+    margin-top: 25px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 600px) {
+
+    .calculation-visuals .calculation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .calculation-visuals .calc-equation {
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    .calculation-visuals .worked-calculation,
+    .calculation-visuals .mole-calculator {
+        padding: 15px;
+    }
+
+    .calculation-visuals table {
+        display: block;
+        overflow-x: auto;
+    }
+
+}

@@ -175,3 +175,68 @@ document.addEventListener("DOMContentLoaded", function () {
     layout.appendChild(lesson);
 
 });
+
+/* =====================================
+   INTERACTIVE MOLE CALCULATOR
+===================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const moleForm = document.getElementById(
+        "mole-calculator-form"
+    );
+
+    if (!moleForm) return;
+
+    moleForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const mass = parseFloat(
+            document.getElementById("calculator-mass").value
+        );
+
+        const molarMass = parseFloat(
+            document.getElementById("calculator-molar-mass").value
+        );
+
+        const result = document.getElementById(
+            "mole-calculator-result"
+        );
+
+        if (
+            !Number.isFinite(mass) ||
+            !Number.isFinite(molarMass) ||
+            mass < 0 ||
+            molarMass <= 0
+        ) {
+
+            result.textContent =
+                "Please enter a valid mass and positive molar mass.";
+
+            return;
+
+        }
+
+        const moles = mass / molarMass;
+
+        if (!Number.isFinite(moles)) {
+
+            result.textContent =
+                "The result is outside the supported numerical range.";
+
+            return;
+
+        }
+
+        const formattedResult = Number(
+            moles.toPrecision(6)
+        );
+
+        result.textContent =
+            mass + " ÷ " + molarMass +
+            " = " + formattedResult + " mol";
+
+    });
+
+});
