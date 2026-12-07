@@ -5167,3 +5167,73 @@ html {
     }
 
 }
+
+/* =====================================
+   MOLECULAR SHAPE TRAINER
+===================================== */
+
+.molecular-question-display {
+    background: #172554;
+    border: 1px solid #3b82f6;
+    border-radius: 16px;
+    text-align: center;
+    padding: 35px 20px;
+    margin: 30px 0;
+}
+
+.molecular-question-display small {
+    display: block;
+    color: #93c5fd;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.molecular-question-display strong {
+    display: block;
+    color: #f1f5f9;
+    font-size: 60px;
+    margin: 20px 0;
+}
+
+.molecular-question-display span {
+    display: block;
+    color: #94a3b8;
+    font-size: 17px;
+}
+
+#molecular-question {
+    text-align: center;
+    color: #e2e8f0;
+    font-size: 22px;
+    margin: 25px 0;
+}
+
+#check-molecular-answer {
+    background: #2563eb;
+    border-color: #2563eb;
+}
+
+#molecular-hint {
+    color: #fbbf24;
+}
+
+.molecular-table-scroll {
+    overflow-x: auto;
+}
+
+.molecular-table-scroll table {
+    min-width: 600px;
+}
+
+@media (max-width: 600px) {
+
+    .molecular-question-display strong {
+        font-size: 45px;
+    }
+
+    #molecular-question {
+        font-size: 18px;
+    }
+
+}

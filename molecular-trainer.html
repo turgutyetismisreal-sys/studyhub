@@ -1,0 +1,774 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Molecular Shape Trainer | StudyHub</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="home-page molecular-trainer-page">
+
+    <nav class="modern-nav">
+
+        <h2>
+            <a href="index.html" class="logo">StudyHub.</a>
+        </h2>
+
+        <a href="chemistry-unit1.html">
+            Chemistry Unit 1
+        </a>
+
+    </nav>
+
+    <main class="electron-trainer">
+
+        <header class="trainer-header">
+
+            <p>CHEMISTRY PRACTICE TOOL</p>
+
+            <h1>Molecular Shape Trainer</h1>
+
+            <p>
+                Master molecular geometry, bond angles,
+                lone pairs and molecular polarity.
+            </p>
+
+        </header>
+
+        <div class="trainer-scoreboard">
+
+            <div>
+                <span>Correct</span>
+                <strong id="correct-count">0</strong>
+            </div>
+
+            <div>
+                <span>Incorrect</span>
+                <strong id="incorrect-count">0</strong>
+            </div>
+
+            <div>
+                <span>Accuracy</span>
+                <strong id="accuracy-count">0%</strong>
+            </div>
+
+        </div>
+
+        <section class="trainer-card">
+
+            <label for="molecular-mode">
+                Practice Mode
+            </label>
+
+            <select id="molecular-mode">
+
+                <option value="all">
+                    Mixed Practice
+                </option>
+
+                <option value="shape">
+                    Molecular Shape
+                </option>
+
+                <option value="angle">
+                    Bond Angle
+                </option>
+
+                <option value="lonePairs">
+                    Lone Pairs
+                </option>
+
+                <option value="polarity">
+                    Molecular Polarity
+                </option>
+
+            </select>
+
+            <div class="molecular-question-display">
+
+                <small id="molecular-question-type"></small>
+
+                <strong id="molecular-formula"></strong>
+
+                <span id="molecular-name"></span>
+
+            </div>
+
+            <h3 id="molecular-question"></h3>
+
+            <form id="molecular-form">
+
+                <label for="molecular-answer">
+                    Select Your Answer
+                </label>
+
+                <select id="molecular-answer" required>
+                </select>
+
+                <div class="trainer-actions">
+
+                    <button type="submit"
+                            id="check-molecular-answer">
+                        Check Answer
+                    </button>
+
+                    <button type="button"
+                            id="molecular-hint">
+                        Hint
+                    </button>
+
+                    <button type="button"
+                            id="show-molecular-answer">
+                        Show Answer
+                    </button>
+
+                    <button type="button"
+                            id="next-molecular-question">
+                        Next Question →
+                    </button>
+
+                </div>
+
+            </form>
+
+            <div id="molecular-feedback"
+                 class="trainer-feedback"
+                 aria-live="polite">
+            </div>
+
+        </section>
+
+        <section class="trainer-rules">
+
+            <h2>Molecular Geometry — Revision Table</h2>
+
+            <div class="molecular-table-scroll">
+
+                <table>
+
+                    <tr>
+                        <th>Molecule</th>
+                        <th>Bonding Regions</th>
+                        <th>Lone Pairs</th>
+                        <th>Shape</th>
+                        <th>Bond Angles</th>
+                    </tr>
+
+                    <tr>
+                        <td>CO₂</td>
+                        <td>2</td>
+                        <td>0</td>
+                        <td>Linear</td>
+                        <td>180°</td>
+                    </tr>
+
+                    <tr>
+                        <td>BF₃</td>
+                        <td>3</td>
+                        <td>0</td>
+                        <td>Trigonal planar</td>
+                        <td>120°</td>
+                    </tr>
+
+                    <tr>
+                        <td>CH₄</td>
+                        <td>4</td>
+                        <td>0</td>
+                        <td>Tetrahedral</td>
+                        <td>109.5°</td>
+                    </tr>
+
+                    <tr>
+                        <td>NH₃</td>
+                        <td>3</td>
+                        <td>1</td>
+                        <td>Trigonal pyramidal</td>
+                        <td>107°</td>
+                    </tr>
+
+                    <tr>
+                        <td>H₂O</td>
+                        <td>2</td>
+                        <td>2</td>
+                        <td>Bent</td>
+                        <td>104.5°</td>
+                    </tr>
+
+                    <tr>
+                        <td>PCl₅ (gas)</td>
+                        <td>5</td>
+                        <td>0</td>
+                        <td>Trigonal bipyramidal</td>
+                        <td>90°, 120°, 180°</td>
+                    </tr>
+
+                    <tr>
+                        <td>SF₆</td>
+                        <td>6</td>
+                        <td>0</td>
+                        <td>Octahedral</td>
+                        <td>90°, 180°</td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+            <h3>VSEPR Theory</h3>
+
+            <p>
+                Electron regions repel each other and arrange
+                themselves to minimise repulsion around
+                the central atom.
+            </p>
+
+            <div class="orbital-order">
+
+                LP–LP &gt; LP–BP &gt; BP–BP
+
+            </div>
+
+            <p>
+                Lone pairs repel more strongly than bonding
+                pairs and reduce bond angles in molecules
+                such as ammonia and water.
+            </p>
+
+            <h3>Molecular Polarity</h3>
+
+            <p>
+                A molecule is polar when its bond dipoles
+                produce a non-zero resultant dipole moment.
+            </p>
+
+            <p>
+                A molecule can contain polar bonds but still
+                be non-polar if the bond dipoles cancel.
+            </p>
+
+            <p>
+                Example: CO₂ is non-polar, whereas H₂O is polar.
+            </p>
+
+            <a href="chemistry-topic3.html#molecular-geometry">
+                Open Molecular Geometry Visual Guide →
+            </a>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        /* MOLECULE DATABASE */
+
+        const molecules = [
+
+            {
+                formula: "CO₂",
+                name: "Carbon Dioxide",
+                shape: "Linear",
+                angle: "180°",
+                lonePairs: "0",
+                regions: 2,
+                polarity: "Non-polar",
+                explanation:
+                    "The two C=O bond dipoles are equal and opposite, so they cancel."
+            },
+
+            {
+                formula: "BF₃",
+                name: "Boron Trifluoride",
+                shape: "Trigonal planar",
+                angle: "120°",
+                lonePairs: "0",
+                regions: 3,
+                polarity: "Non-polar",
+                explanation:
+                    "The three identical bond dipoles cancel due to the symmetrical trigonal planar geometry."
+            },
+
+            {
+                formula: "CH₄",
+                name: "Methane",
+                shape: "Tetrahedral",
+                angle: "109.5°",
+                lonePairs: "0",
+                regions: 4,
+                polarity: "Non-polar",
+                explanation:
+                    "The symmetrical tetrahedral arrangement gives no resultant dipole moment."
+            },
+
+            {
+                formula: "NH₃",
+                name: "Ammonia",
+                shape: "Trigonal pyramidal",
+                angle: "107°",
+                lonePairs: "1",
+                regions: 3,
+                polarity: "Polar",
+                explanation:
+                    "The trigonal pyramidal geometry means that the N–H bond dipoles do not cancel."
+            },
+
+            {
+                formula: "H₂O",
+                name: "Water",
+                shape: "Bent",
+                angle: "104.5°",
+                lonePairs: "2",
+                regions: 2,
+                polarity: "Polar",
+                explanation:
+                    "The bent geometry prevents the O–H bond dipoles from cancelling."
+            },
+
+            {
+                formula: "PCl₅",
+                name: "Phosphorus Pentachloride (gas)",
+                shape: "Trigonal bipyramidal",
+                angle: "90°, 120°, 180°",
+                lonePairs: "0",
+                regions: 5,
+                polarity: "Non-polar",
+                explanation:
+                    "The axial bond dipoles cancel each other, and the three equatorial bond dipoles also cancel."
+            },
+
+            {
+                formula: "SF₆",
+                name: "Sulfur Hexafluoride",
+                shape: "Octahedral",
+                angle: "90°, 180°",
+                lonePairs: "0",
+                regions: 6,
+                polarity: "Non-polar",
+                explanation:
+                    "The six identical bond dipoles cancel in the symmetrical octahedral arrangement."
+            },
+
+            {
+                formula: "CCl₄",
+                name: "Tetrachloromethane",
+                shape: "Tetrahedral",
+                angle: "109.5°",
+                lonePairs: "0",
+                regions: 4,
+                polarity: "Non-polar",
+                explanation:
+                    "The four polar C–Cl bonds are arranged symmetrically, so their dipoles cancel."
+            },
+
+            {
+                formula: "HCN",
+                name: "Hydrogen Cyanide",
+                shape: "Linear",
+                angle: "180°",
+                lonePairs: "0",
+                regions: 2,
+                polarity: "Polar",
+                explanation:
+                    "The molecule is linear but its ends are different, so it has a resultant dipole moment."
+            }
+
+        ];
+
+        /* QUESTION TYPES */
+
+        const questionTypes = {
+
+            shape: {
+                title: "Molecular Shape",
+                question: "What is the shape of this molecule?",
+                options: [
+                    "Linear",
+                    "Bent",
+                    "Trigonal planar",
+                    "Trigonal pyramidal",
+                    "Tetrahedral",
+                    "Trigonal bipyramidal",
+                    "Octahedral"
+                ]
+            },
+
+            angle: {
+                title: "Bond Angle",
+                question: "What are the approximate bond angles?",
+                options: [
+                    "90°, 180°",
+                    "90°, 120°, 180°",
+                    "104.5°",
+                    "107°",
+                    "109.5°",
+                    "120°",
+                    "180°"
+                ]
+            },
+
+            lonePairs: {
+                title: "Lone Pairs",
+                question: "How many lone pairs are on the central atom?",
+                options: ["0", "1", "2", "3"]
+            },
+
+            polarity: {
+                title: "Molecular Polarity",
+                question: "Is this molecule polar or non-polar?",
+                options: ["Polar", "Non-polar"]
+            }
+
+        };
+
+        /* GENERATE QUESTIONS */
+
+        const questions = [];
+
+        molecules.forEach(function (molecule) {
+
+            Object.keys(questionTypes).forEach(function (type) {
+
+                questions.push({
+                    molecule: molecule,
+                    type: type,
+                    answer: molecule[type]
+                });
+
+            });
+
+        });
+
+        /* TRAINER STATE */
+
+        let pool = [];
+        let currentQuestion;
+
+        let correct = 0;
+        let incorrect = 0;
+
+        let answered = false;
+
+        const mode =
+            document.getElementById("molecular-mode");
+
+        const answerInput =
+            document.getElementById("molecular-answer");
+
+        const feedback =
+            document.getElementById("molecular-feedback");
+
+        const checkButton =
+            document.getElementById("check-molecular-answer");
+
+        const hintButton =
+            document.getElementById("molecular-hint");
+
+        const showButton =
+            document.getElementById("show-molecular-answer");
+
+        /* SHUFFLE ARRAY */
+
+        function shuffle(array) {
+
+            for (let i = array.length - 1; i > 0; i--) {
+
+                const j = Math.floor(
+                    Math.random() * (i + 1)
+                );
+
+                [array[i], array[j]] =
+                    [array[j], array[i]];
+
+            }
+
+            return array;
+
+        }
+
+        /* UPDATE SCORE */
+
+        function updateScore() {
+
+            document.getElementById("correct-count")
+                .textContent = correct;
+
+            document.getElementById("incorrect-count")
+                .textContent = incorrect;
+
+            const total = correct + incorrect;
+
+            const accuracy = total
+                ? Math.round(correct / total * 100)
+                : 0;
+
+            document.getElementById("accuracy-count")
+                .textContent = accuracy + "%";
+
+        }
+
+        /* QUESTION EXPLANATIONS */
+
+        function getExplanation() {
+
+            const m = currentQuestion.molecule;
+            const type = currentQuestion.type;
+
+            if (type === "polarity") {
+
+                return m.explanation;
+
+            }
+
+            if (type === "lonePairs") {
+
+                return "The central atom has " +
+                    m.regions + " bonding regions and " +
+                    m.lonePairs + " lone pair(s).";
+
+            }
+
+            if (type === "angle") {
+
+                if (m.formula === "NH₃") {
+
+                    return "One lone pair compresses the bond angle from 109.5° to approximately 107°.";
+
+                }
+
+                if (m.formula === "H₂O") {
+
+                    return "Two lone pairs compress the bond angle to approximately 104.5°.";
+
+                }
+
+                return "The " + m.shape +
+                    " geometry has bond angles of " +
+                    m.angle + ".";
+
+            }
+
+            return "There are " + m.regions +
+                " bonding regions and " +
+                m.lonePairs +
+                " lone pair(s) around the central atom, giving a " +
+                m.shape.toLowerCase() + " shape.";
+
+        }
+
+        /* NEXT QUESTION */
+
+        function nextQuestion() {
+
+            if (pool.length === 0) {
+
+                pool = shuffle(
+                    questions.filter(q =>
+                        mode.value === "all" ||
+                        q.type === mode.value
+                    )
+                );
+
+                if (
+                    pool.length > 1 &&
+                    pool[pool.length - 1] === currentQuestion
+                ) {
+
+                    const last = pool.length - 1;
+
+                    [pool[0], pool[last]] =
+                        [pool[last], pool[0]];
+
+                }
+
+            }
+
+            currentQuestion = pool.pop();
+
+            answered = false;
+
+            const molecule = currentQuestion.molecule;
+
+            const type =
+                questionTypes[currentQuestion.type];
+
+            document.getElementById("molecular-formula")
+                .textContent = molecule.formula;
+
+            document.getElementById("molecular-name")
+                .textContent = molecule.name;
+
+            document.getElementById("molecular-question-type")
+                .textContent = type.title;
+
+            document.getElementById("molecular-question")
+                .textContent = type.question;
+
+            answerInput.replaceChildren();
+
+            const placeholder =
+                document.createElement("option");
+
+            placeholder.value = "";
+            placeholder.textContent = "Choose an answer";
+            placeholder.disabled = true;
+            placeholder.selected = true;
+
+            answerInput.appendChild(placeholder);
+
+            shuffle([...type.options]).forEach(function (option) {
+
+                const item =
+                    document.createElement("option");
+
+                item.value = option;
+                item.textContent = option;
+
+                answerInput.appendChild(item);
+
+            });
+
+            answerInput.disabled = false;
+            checkButton.disabled = false;
+            hintButton.disabled = false;
+            showButton.disabled = false;
+
+            feedback.className = "trainer-feedback";
+
+            feedback.textContent =
+                "Select the correct answer.";
+
+        }
+
+        /* LOCK ANSWER */
+
+        function lockAnswer() {
+
+            answered = true;
+
+            answerInput.disabled = true;
+            checkButton.disabled = true;
+            hintButton.disabled = true;
+            showButton.disabled = true;
+
+        }
+
+        /* CHECK ANSWER */
+
+        document.getElementById("molecular-form")
+            .addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+                if (answered) return;
+
+                if (answerInput.value === currentQuestion.answer) {
+
+                    correct++;
+
+                    feedback.className =
+                        "trainer-feedback feedback-correct";
+
+                    feedback.textContent =
+                        "Correct! " + getExplanation();
+
+                } else {
+
+                    incorrect++;
+
+                    feedback.className =
+                        "trainer-feedback feedback-wrong";
+
+                    feedback.textContent =
+                        "Incorrect. Correct answer: " +
+                        currentQuestion.answer + ". " +
+                        getExplanation();
+
+                }
+
+                lockAnswer();
+
+                updateScore();
+
+            });
+
+        /* HINT BUTTON */
+
+        hintButton.addEventListener("click", function () {
+
+            const m = currentQuestion.molecule;
+
+            let hint;
+
+            if (currentQuestion.type === "polarity") {
+
+                hint = "Consider the molecular shape and whether the bond dipoles cancel.";
+
+            } else if (currentQuestion.type === "lonePairs") {
+
+                hint = "Consider the number of valence electrons on the central atom.";
+
+            } else {
+
+                hint = "There are " + m.regions +
+                    " bonding regions and " +
+                    m.lonePairs + " lone pair(s).";
+
+            }
+
+            feedback.className = "trainer-feedback";
+
+            feedback.textContent = "Hint: " + hint;
+
+        });
+
+        /* SHOW ANSWER */
+
+        showButton.addEventListener("click", function () {
+
+            feedback.className = "trainer-feedback";
+
+            feedback.textContent =
+                "Answer: " + currentQuestion.answer +
+                ". " + getExplanation();
+
+            lockAnswer();
+
+        });
+
+        /* NEXT QUESTION BUTTON */
+
+        document.getElementById("next-molecular-question")
+            .addEventListener("click", nextQuestion);
+
+        /* CHANGE PRACTICE MODE */
+
+        mode.addEventListener("change", function () {
+
+            pool = [];
+
+            correct = 0;
+            incorrect = 0;
+
+            updateScore();
+
+            nextQuestion();
+
+        });
+
+        /* START TRAINER */
+
+        updateScore();
+
+        nextQuestion();
+
+    </script>
+
+</body>
+</html>
