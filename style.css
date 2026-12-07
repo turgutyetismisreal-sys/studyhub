@@ -5113,4 +5113,57 @@ html {
     }
 
 }
-    
+
+/* =====================================
+   ORGANIC NAMING TRAINER
+===================================== */
+
+.organic-trainer-page .organic-question-diagram {
+    background: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 14px;
+    padding: 25px;
+    margin: 25px 0;
+}
+
+.organic-trainer-page .organic-question-diagram svg {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    margin: auto;
+}
+
+.organic-trainer-page .organic-question-diagram line,
+.organic-trainer-page .organic-question-diagram polyline {
+    stroke: #f1f5f9;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+
+.organic-trainer-page .organic-question-diagram text {
+    fill: #f1f5f9;
+    font-size: 19px;
+    font-weight: 600;
+    text-anchor: middle;
+    dominant-baseline: middle;
+}
+
+#check-organic-answer {
+    background: #2563eb;
+    border-color: #2563eb;
+}
+
+#show-organic-hint {
+    color: #fbbf24;
+}
+
+@media (max-width: 600px) {
+
+    .organic-trainer-page .organic-question-diagram {
+        padding: 10px;
+    }
+
+}

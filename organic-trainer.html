@@ -1,0 +1,772 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Organic Naming Trainer | StudyHub</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="home-page organic-trainer-page">
+
+    <nav class="modern-nav">
+
+        <h2>
+            <a href="index.html" class="logo">StudyHub.</a>
+        </h2>
+
+        <a href="chemistry-unit1.html">
+            Chemistry Unit 1
+        </a>
+
+    </nav>
+
+    <main class="electron-trainer">
+
+        <header class="trainer-header">
+
+            <p>CHEMISTRY PRACTICE TOOL</p>
+
+            <h1>Organic Naming Trainer</h1>
+
+            <p>
+                Identify organic compounds using
+                IUPAC nomenclature.
+            </p>
+
+        </header>
+
+        <div class="trainer-scoreboard">
+
+            <div>
+                <span>Correct</span>
+                <strong id="correct-count">0</strong>
+            </div>
+
+            <div>
+                <span>Incorrect</span>
+                <strong id="incorrect-count">0</strong>
+            </div>
+
+            <div>
+                <span>Accuracy</span>
+                <strong id="accuracy-count">0%</strong>
+            </div>
+
+        </div>
+
+        <section class="trainer-card">
+
+            <label for="organic-mode">
+                Practice Mode
+            </label>
+
+            <select id="organic-mode">
+
+                <option value="all">Mixed Practice</option>
+                <option value="alkane">Alkanes</option>
+                <option value="alkene">Alkenes</option>
+                <option value="halogen">Halogenoalkanes</option>
+                <option value="ez">E/Z Isomerism</option>
+
+            </select>
+
+            <p class="trainer-question-label">
+                NAME THE FOLLOWING COMPOUND
+            </p>
+
+            <div class="organic-question-diagram">
+
+                <svg id="organic-molecule"
+                     viewBox="0 0 320 180"
+                     role="img"
+                     aria-label="Molecule to identify">
+                </svg>
+
+            </div>
+
+            <form id="organic-answer-form">
+
+                <label for="organic-answer">
+                    IUPAC Name
+                </label>
+
+                <input type="text"
+                       id="organic-answer"
+                       placeholder="e.g. 2-methylpentane"
+                       autocomplete="off"
+                       spellcheck="false"
+                       required>
+
+                <div class="trainer-actions">
+
+                    <button type="submit"
+                            id="check-organic-answer">
+                        Check Answer
+                    </button>
+
+                    <button type="button"
+                            id="show-organic-hint">
+                        Hint
+                    </button>
+
+                    <button type="button"
+                            id="show-organic-answer">
+                        Show Answer
+                    </button>
+
+                    <button type="button"
+                            id="next-organic-question">
+                        Next Question →
+                    </button>
+
+                </div>
+
+            </form>
+
+            <div id="organic-feedback"
+                 class="trainer-feedback"
+                 aria-live="polite">
+            </div>
+
+        </section>
+
+        <section class="trainer-rules">
+
+            <h2>Essential Naming Rules</h2>
+
+            <h3>Carbon Chain Prefixes</h3>
+
+            <table>
+
+                <tr>
+                    <th>Carbon Atoms</th>
+                    <th>Prefix</th>
+                </tr>
+
+                <tr><td>1</td><td>meth-</td></tr>
+                <tr><td>2</td><td>eth-</td></tr>
+                <tr><td>3</td><td>prop-</td></tr>
+                <tr><td>4</td><td>but-</td></tr>
+                <tr><td>5</td><td>pent-</td></tr>
+                <tr><td>6</td><td>hex-</td></tr>
+                <tr><td>7</td><td>hept-</td></tr>
+                <tr><td>8</td><td>oct-</td></tr>
+
+            </table>
+
+            <h3>Alkanes</h3>
+
+            <p>
+                Identify the longest continuous carbon chain.
+                Number the chain to give substituents the
+                lowest set of locants.
+            </p>
+
+            <h3>Alkenes</h3>
+
+            <p>
+                For the compounds in this trainer, the parent
+                chain must contain the C=C bond.
+                Give the double bond the lowest possible locant.
+            </p>
+
+            <h3>Alphabetical Order</h3>
+
+            <p>
+                Write different substituents alphabetically.
+                Ignore multiplicative prefixes such as
+                di-, tri- and tetra- when alphabetising.
+            </p>
+
+            <h3>E/Z Isomerism</h3>
+
+            <p>
+                Compare the atomic numbers of the atoms
+                attached to each carbon of the double bond.
+                If they are identical, compare the next
+                attached atoms in decreasing atomic number.
+            </p>
+
+            <p>
+                Z: higher-priority groups on the same side.
+            </p>
+
+            <p>
+                E: higher-priority groups on opposite sides.
+            </p>
+
+            <a href="chemistry-topic4.html">
+                Revise Organic Chemistry →
+            </a>
+
+            <br>
+
+            <a href="chemistry-topic5.html">
+                Revise Alkenes →
+            </a>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        /* SVG DRAWING HELPERS */
+
+        function bond(x1, y1, x2, y2) {
+
+            return `<line x1="${x1}" y1="${y1}"
+                          x2="${x2}" y2="${y2}"/>`;
+
+        }
+
+        function chain(points) {
+
+            return `<polyline points="${points}"/>`;
+
+        }
+
+        function label(x, y, text) {
+
+            return `<text x="${x}" y="${y}">${text}</text>`;
+
+        }
+
+        /* E/Z STRUCTURE GENERATOR */
+
+        function stereoDiagram(leftTop, leftBottom,
+                               rightTop, rightBottom) {
+
+            return (
+
+                bond(128, 85, 192, 85) +
+                bond(128, 95, 192, 95) +
+
+                bond(111, 80, 65, 40) +
+                bond(111, 100, 65, 140) +
+
+                bond(209, 80, 255, 40) +
+                bond(209, 100, 255, 140) +
+
+                label(116, 90, "C") +
+                label(204, 90, "C") +
+
+                label(45, 28, leftTop) +
+                label(45, 152, leftBottom) +
+
+                label(275, 28, rightTop) +
+                label(275, 152, rightBottom)
+
+            );
+
+        }
+
+        /* QUESTION DATABASE */
+
+        const organicQuestions = [
+
+            {
+                category: "alkane",
+                answer: "butane",
+
+                diagram:
+                    chain("60,120 125,65 190,120 255,65"),
+
+                hint: "Count the carbon atoms.",
+
+                explanation:
+                    "The longest continuous chain contains four carbon atoms."
+            },
+
+            {
+                category: "alkane",
+                answer: "pentane",
+
+                diagram:
+                    chain("40,110 100,55 160,110 220,55 280,110"),
+
+                hint: "There are no substituents.",
+
+                explanation:
+                    "The molecule contains five carbon atoms in one continuous chain."
+            },
+
+            {
+                category: "alkane",
+                answer: "2-methylbutane",
+
+                diagram:
+                    chain("40,125 115,70 190,125 265,70") +
+                    bond(115,70,115,15),
+
+                hint: "Find the longest chain first.",
+
+                explanation:
+                    "The longest chain has four carbons. A methyl group is attached to carbon 2."
+            },
+
+            {
+                category: "alkane",
+                answer: "2,2-dimethylpropane",
+
+                diagram:
+                    bond(160,90,160,20) +
+                    bond(160,90,160,160) +
+                    bond(160,90,90,90) +
+                    bond(160,90,230,90),
+
+                hint: "The longest chain contains only three carbons.",
+
+                explanation:
+                    "Two methyl substituents are attached to carbon 2 of propane."
+            },
+
+            {
+                category: "alkane",
+                answer: "2,3-dimethylbutane",
+
+                diagram:
+                    chain("40,125 120,70 200,125 280,70") +
+                    bond(120,70,120,15) +
+                    bond(200,125,200,170),
+
+                hint: "There are two methyl groups.",
+
+                explanation:
+                    "The parent chain is butane, with methyl groups at positions 2 and 3."
+            },
+
+            {
+                category: "alkane",
+                answer: "3-ethylpentane",
+
+                diagram:
+                    chain("30,110 95,65 160,110 225,65 290,110") +
+                    chain("160,110 160,45 205,15"),
+
+                hint: "One substituent contains two carbon atoms.",
+
+                explanation:
+                    "The longest chain has five carbons. The ethyl substituent is attached to carbon 3."
+            },
+
+            {
+                category: "alkene",
+                answer: "propene",
+
+                diagram:
+                    chain("70,120 160,55 250,120") +
+                    bond(75,130,165,65),
+
+                hint: "Three carbons and one double bond.",
+
+                explanation:
+                    "The molecule contains three carbon atoms and a carbon-carbon double bond."
+            },
+
+            {
+                category: "alkene",
+                answer: "but-1-ene",
+
+                diagram:
+                    chain("40,120 120,55 200,120 280,55") +
+                    bond(45,130,125,65),
+
+                hint: "Number from the end nearest the double bond.",
+
+                explanation:
+                    "The parent chain contains four carbons. The double bond begins at carbon 1."
+            },
+
+            {
+                category: "alkene",
+                answer: "2-methylpropene",
+
+                diagram:
+                    bond(65,90,160,90) +
+                    bond(65,100,160,100) +
+                    bond(160,95,235,35) +
+                    bond(160,95,235,155),
+
+                hint: "The longest chain containing the double bond has three carbons.",
+
+                explanation:
+                    "The methyl substituent is on carbon 2 of propene."
+            },
+
+            {
+                category: "alkene",
+                answer: "3-methylpent-1-ene",
+
+                diagram:
+                    chain("30,120 95,60 160,120 225,60 290,120") +
+                    bond(35,130,100,70) +
+                    bond(160,120,160,170),
+
+                hint: "Give the double bond priority when numbering.",
+
+                explanation:
+                    "The double bond starts at carbon 1 and the methyl substituent is at carbon 3."
+            },
+
+            {
+                category: "halogen",
+                answer: "1-chloropropane",
+
+                diagram:
+                    chain("70,120 150,55 230,120") +
+                    bond(230,120,270,90) +
+                    label(285,80,"Cl"),
+
+                hint: "Number from the end nearest chlorine.",
+
+                explanation:
+                    "The parent chain is propane, with chlorine on carbon 1."
+            },
+
+            {
+                category: "halogen",
+                answer: "2-bromobutane",
+
+                diagram:
+                    chain("40,120 120,65 200,120 280,65") +
+                    bond(120,65,120,30) +
+                    label(120,16,"Br"),
+
+                hint: "The bromine atom is a bromo substituent.",
+
+                explanation:
+                    "The parent chain is butane. Bromine has the lowest possible locant of 2."
+            },
+
+            {
+                category: "halogen",
+                answer: "1-bromo-2-methylpropane",
+
+                diagram:
+                    label(30,120,"Br") +
+                    bond(48,120,80,120) +
+                    chain("80,120 160,65 240,120") +
+                    bond(160,65,160,15),
+
+                hint: "Bromo comes before methyl alphabetically.",
+
+                explanation:
+                    "The longest carbon chain contains three carbons. Bromo is at carbon 1 and methyl is at carbon 2."
+            },
+
+            {
+                category: "halogen",
+                answer: "2-bromo-3-chlorobutane",
+
+                diagram:
+                    chain("40,120 120,65 200,120 280,65") +
+                    bond(120,65,120,30) +
+                    label(120,16,"Br") +
+                    bond(200,120,200,150) +
+                    label(200,166,"Cl"),
+
+                hint: "Both numbering directions give 2,3. Consider alphabetical order.",
+
+                explanation:
+                    "Bromo comes before chloro alphabetically and receives the lower locant in this tie."
+            },
+
+            {
+                category: "ez",
+                answer: "Z-but-2-ene",
+
+                diagram:
+                    stereoDiagram("CH₃","H","CH₃","H"),
+
+                hint: "Carbon has higher priority than hydrogen.",
+
+                explanation:
+                    "Both methyl groups have higher CIP priority than hydrogen and are on the same side."
+            },
+
+            {
+                category: "ez",
+                answer: "E-but-2-ene",
+
+                diagram:
+                    stereoDiagram("CH₃","H","H","CH₃"),
+
+                hint: "Compare the higher-priority groups.",
+
+                explanation:
+                    "The two higher-priority methyl groups are on opposite sides of the double bond."
+            },
+
+            {
+                category: "ez",
+                answer: "Z-2-chlorobut-2-ene",
+
+                diagram:
+                    stereoDiagram("Cl","CH₃","CH₃","H"),
+
+                hint: "Cl has higher priority than C, and C has higher priority than H.",
+
+                explanation:
+                    "Chlorine and the right-hand methyl group have higher priority. They are on the same side."
+            },
+
+            {
+                category: "ez",
+                answer: "E-2-chlorobut-2-ene",
+
+                diagram:
+                    stereoDiagram("Cl","CH₃","H","CH₃"),
+
+                hint: "Identify the higher-priority group on each carbon separately.",
+
+                explanation:
+                    "Chlorine and the right-hand methyl group have higher priority. They are on opposite sides."
+            }
+
+        ];
+
+        /* TRAINER STATE */
+
+        let pool = [];
+        let currentQuestion;
+
+        let correct = 0;
+        let incorrect = 0;
+
+        let answered = false;
+
+        const mode = document.getElementById("organic-mode");
+
+        const input = document.getElementById("organic-answer");
+
+        const feedback =
+            document.getElementById("organic-feedback");
+
+        const checkButton =
+            document.getElementById("check-organic-answer");
+
+        const hintButton =
+            document.getElementById("show-organic-hint");
+
+        const showButton =
+            document.getElementById("show-organic-answer");
+
+        /* NORMALISE ANSWER */
+
+        function normaliseName(name) {
+
+            return name.toLowerCase()
+                .trim()
+                .replace(/[–—−‑]/g, "-")
+                .replace(/\s+/g, "")
+                .replace(/^\(([ez])\)-?/, "$1-");
+
+        }
+
+        /* UPDATE SCORE */
+
+        function updateScore() {
+
+            document.getElementById("correct-count")
+                .textContent = correct;
+
+            document.getElementById("incorrect-count")
+                .textContent = incorrect;
+
+            const total = correct + incorrect;
+
+            const accuracy = total
+                ? Math.round(correct / total * 100)
+                : 0;
+
+            document.getElementById("accuracy-count")
+                .textContent = accuracy + "%";
+
+        }
+
+        /* SHUFFLE QUESTION POOL */
+
+        function refillPool() {
+
+            pool = organicQuestions.filter(question =>
+                mode.value === "all" ||
+                question.category === mode.value
+            );
+
+            for (let i = pool.length - 1; i > 0; i--) {
+
+                const j = Math.floor(
+                    Math.random() * (i + 1)
+                );
+
+                [pool[i], pool[j]] = [pool[j], pool[i]];
+
+            }
+
+            if (
+                pool.length > 1 &&
+                pool[pool.length - 1] === currentQuestion
+            ) {
+
+                const last = pool.length - 1;
+
+                [pool[0], pool[last]] =
+                    [pool[last], pool[0]];
+
+            }
+
+        }
+
+        /* NEXT QUESTION */
+
+        function nextQuestion() {
+
+            if (pool.length === 0) {
+                refillPool();
+            }
+
+            currentQuestion = pool.pop();
+
+            answered = false;
+
+            document.getElementById("organic-molecule")
+                .innerHTML = currentQuestion.diagram;
+
+            input.value = "";
+            input.disabled = false;
+
+            checkButton.disabled = false;
+            hintButton.disabled = false;
+            showButton.disabled = false;
+
+            feedback.className = "trainer-feedback";
+
+            feedback.textContent =
+                "Enter the correct IUPAC name.";
+
+        }
+
+        function lockAnswer() {
+
+            answered = true;
+
+            input.disabled = true;
+
+            checkButton.disabled = true;
+            hintButton.disabled = true;
+            showButton.disabled = true;
+
+        }
+
+        /* CHECK ANSWER */
+
+        document.getElementById("organic-answer-form")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                if (answered) return;
+
+                const userAnswer = normaliseName(input.value);
+
+                const expectedAnswer =
+                    normaliseName(currentQuestion.answer);
+
+                if (userAnswer === expectedAnswer) {
+
+                    correct++;
+
+                    feedback.className =
+                        "trainer-feedback feedback-correct";
+
+                    feedback.textContent =
+                        "Correct! " + currentQuestion.answer +
+                        ". " + currentQuestion.explanation;
+
+                } else {
+
+                    incorrect++;
+
+                    feedback.className =
+                        "trainer-feedback feedback-wrong";
+
+                    feedback.textContent =
+                        "Incorrect. Correct answer: " +
+                        currentQuestion.answer +
+                        ". " + currentQuestion.explanation;
+
+                }
+
+                lockAnswer();
+
+                updateScore();
+
+            });
+
+        /* HINT */
+
+        hintButton.addEventListener("click", function() {
+
+            if (answered) return;
+
+            feedback.className = "trainer-feedback";
+
+            feedback.textContent =
+                "Hint: " + currentQuestion.hint;
+
+        });
+
+        /* SHOW ANSWER */
+
+        showButton.addEventListener("click", function() {
+
+            if (answered) return;
+
+            feedback.className = "trainer-feedback";
+
+            feedback.textContent =
+                "Answer: " + currentQuestion.answer +
+                ". " + currentQuestion.explanation;
+
+            lockAnswer();
+
+        });
+
+        /* NEXT QUESTION BUTTON */
+
+        document.getElementById("next-organic-question")
+            .addEventListener("click", nextQuestion);
+
+        /* CHANGE PRACTICE MODE */
+
+        mode.addEventListener("change", function() {
+
+            pool = [];
+
+            correct = 0;
+            incorrect = 0;
+
+            updateScore();
+
+            nextQuestion();
+
+        });
+
+        /* START TRAINER */
+
+        updateScore();
+
+        nextQuestion();
+
+    </script>
+
+</body>
+</html>
