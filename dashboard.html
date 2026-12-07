@@ -253,6 +253,43 @@
 
     </div>
 
+<div class="note" id="backup-centre">
+
+    <h2>Data Backup &amp; Transfer</h2>
+
+    <p>
+        Export your study progress or restore
+        a previous backup on another device.
+    </p>
+
+    <div class="backup-actions">
+
+        <button type="button" onclick="exportStudyData()">
+            Export Study Data
+        </button>
+
+        <button type="button"
+                onclick="document.getElementById('backupFile').click()">
+            Import Study Data
+        </button>
+
+        <input type="file"
+               id="backupFile"
+               accept=".json,application/json"
+               onchange="importStudyData(event)"
+               hidden>
+
+    </div>
+
+    <p id="backupMessage" aria-live="polite"></p>
+
+    <p class="backup-info">
+        Keep your backup file in a safe place.
+        Importing may replace existing study progress.
+    </p>
+
+</div>
+
 </main>
 
 <footer>
@@ -667,6 +704,6 @@ displayRecommendations();
 displayHistory();
 
 </script>
-
+<script src="backup.js"></script>
 </body>
 </html>
