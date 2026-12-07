@@ -3345,6 +3345,191 @@ html {
     }
 
 }
+/* =====================================
+   MELTING POINT TREND VISUALS
+===================================== */
+
+.melting-visuals .mp-chart {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 25px;
+    margin: 25px 0;
+}
+
+.melting-visuals .mp-chart h3 {
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.melting-visuals .mp-row {
+    display: grid;
+    grid-template-columns: 45px minmax(0, 1fr) 75px;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.melting-visuals .mp-row strong {
+    color: #e2e8f0;
+    font-size: 17px;
+}
+
+.melting-visuals .mp-row > span {
+    font-size: 14px;
+    color: #cbd5e1;
+    text-align: right;
+}
+
+.melting-visuals .mp-track {
+    background: #1e293b;
+    height: 25px;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.melting-visuals .mp-bar {
+    height: 100%;
+    border-radius: 5px;
+}
+
+.melting-visuals .metallic {
+    background: #3b82f6;
+}
+
+.melting-visuals .covalent {
+    background: #22c55e;
+}
+
+.melting-visuals .molecular {
+    background: #a78bfa;
+}
+
+.melting-visuals .monatomic {
+    background: #f59e0b;
+}
+
+.melting-visuals .mp-axis {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 87px 0 57px;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.melting-visuals .mp-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.melting-visuals .mp-legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+.melting-visuals .mp-legend i {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border-radius: 3px;
+}
+
+.melting-visuals .mp-chart small {
+    color: #94a3b8;
+}
+
+.melting-visuals .mp-explanation {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-left: 4px solid #38bdf8;
+    border-radius: 10px;
+    padding: 22px;
+    margin: 20px 0;
+}
+
+.melting-visuals .mp-explanation h3 {
+    margin-top: 0;
+}
+
+.melting-visuals .mp-order {
+    color: #38bdf8;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.melting-visuals .mp-group-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.melting-visuals .mp-group-card {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.melting-visuals .mp-group-card h3 {
+    margin-top: 0;
+}
+
+.melting-visuals .mp-trend {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 15px 0;
+}
+
+.melting-visuals .decreasing {
+    color: #60a5fa;
+}
+
+.melting-visuals .increasing {
+    color: #4ade80;
+}
+
+.melting-visuals .irregular {
+    color: #fbbf24;
+}
+
+@media (max-width: 600px) {
+
+    .melting-visuals .mp-chart {
+        padding: 12px;
+    }
+
+    .melting-visuals .mp-row {
+        grid-template-columns: 30px minmax(0, 1fr) 55px;
+        gap: 8px;
+    }
+
+    .melting-visuals .mp-row > span {
+        font-size: 11px;
+    }
+
+    .melting-visuals .mp-axis {
+        margin: 0 63px 0 38px;
+    }
+
+    .melting-visuals .mp-group-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .melting-visuals .mp-order {
+        font-size: 16px;
+    }
+
+}
+
 
 
 
