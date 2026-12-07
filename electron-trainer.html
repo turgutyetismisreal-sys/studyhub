@@ -1,0 +1,686 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Electron Configuration Trainer | StudyHub</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="home-page electron-trainer-page">
+
+    <nav class="modern-nav">
+
+        <h2>
+            <a href="index.html" class="logo">StudyHub.</a>
+        </h2>
+
+        <a href="chemistry-unit1.html">
+            Chemistry Unit 1
+        </a>
+
+    </nav>
+
+    <main class="electron-trainer">
+
+        <header class="trainer-header">
+
+            <p>CHEMISTRY PRACTICE TOOL</p>
+
+            <h1>Electron Configuration Trainer</h1>
+
+            <p>
+                Practise writing electron configurations
+                of atoms and ions.
+            </p>
+
+        </header>
+
+        <div class="trainer-scoreboard">
+
+            <div>
+                <span>Correct</span>
+                <strong id="correct-count">0</strong>
+            </div>
+
+            <div>
+                <span>Incorrect</span>
+                <strong id="incorrect-count">0</strong>
+            </div>
+
+            <div>
+                <span>Accuracy</span>
+                <strong id="accuracy-count">0%</strong>
+            </div>
+
+        </div>
+
+        <section class="trainer-card">
+
+            <label for="trainer-mode">
+                Practice Mode
+            </label>
+
+            <select id="trainer-mode">
+
+                <option value="all">
+                    Mixed Practice
+                </option>
+
+                <option value="atom">
+                    Neutral Atoms
+                </option>
+
+                <option value="ion">
+                    Ions
+                </option>
+
+                <option value="exception">
+                    Chromium and Copper
+                </option>
+
+            </select>
+
+            <p class="trainer-question-label">
+                WRITE THE ELECTRON CONFIGURATION
+            </p>
+
+            <div class="trainer-element">
+
+                <small id="question-number">11</small>
+
+                <strong id="question-symbol">Na</strong>
+
+                <span id="question-name">Sodium</span>
+
+            </div>
+
+            <p id="question-description"></p>
+
+            <form id="electron-form">
+
+                <label for="electron-answer">
+                    Your Electron Configuration
+                </label>
+
+                <input type="text"
+                       id="electron-answer"
+                       placeholder="e.g. 1s2 2s2 2p6"
+                       autocomplete="off"
+                       spellcheck="false"
+                       required>
+
+                <p class="trainer-input-help">
+                    Full configuration and noble gas notation
+                    are both accepted.
+                </p>
+
+                <div class="trainer-actions">
+
+                    <button type="submit"
+                            id="check-electron-answer">
+                        Check Answer
+                    </button>
+
+                    <button type="button"
+                            id="show-electron-answer">
+                        Show Answer
+                    </button>
+
+                    <button type="button"
+                            id="next-electron-question">
+                        Next Question →
+                    </button>
+
+                </div>
+
+            </form>
+
+            <div id="electron-feedback"
+                 class="trainer-feedback"
+                 aria-live="polite">
+                Enter your answer to begin.
+            </div>
+
+        </section>
+
+        <section class="trainer-rules">
+
+            <h2>Essential Exam Rules</h2>
+
+            <h3>Orbital Filling Order</h3>
+
+            <div class="orbital-order">
+                1s → 2s → 2p → 3s → 3p → 4s → 3d → 4p
+            </div>
+
+            <h3>Maximum Subshell Capacities</h3>
+
+            <table>
+
+                <tr>
+                    <th>Subshell</th>
+                    <th>Orbitals</th>
+                    <th>Maximum Electrons</th>
+                </tr>
+
+                <tr><td>s</td><td>1</td><td>2</td></tr>
+                <tr><td>p</td><td>3</td><td>6</td></tr>
+                <tr><td>d</td><td>5</td><td>10</td></tr>
+                <tr><td>f</td><td>7</td><td>14</td></tr>
+
+            </table>
+
+            <h3>Important Exceptions</h3>
+
+            <p>
+                Chromium: [Ar] 3d⁵ 4s¹
+            </p>
+
+            <p>
+                Copper: [Ar] 3d¹⁰ 4s¹
+            </p>
+
+            <h3>Transition Metal Ions</h3>
+
+            <p>
+                When first-row transition metals form cations,
+                electrons are removed from the 4s subshell
+                before the 3d subshell.
+            </p>
+
+            <p>
+                Fe: [Ar] 3d⁶ 4s²
+            </p>
+
+            <p>
+                Fe²⁺: [Ar] 3d⁶
+            </p>
+
+            <p>
+                Fe³⁺: [Ar] 3d⁵
+            </p>
+
+            <a href="periodic-table.html">
+                Open Interactive Periodic Table →
+            </a>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        /* QUESTION DATABASE */
+
+        const electronQuestions = [
+
+            ["H", "Hydrogen", 1, "1s1", "atom"],
+            ["He", "Helium", 2, "1s2", "atom"],
+            ["Li", "Lithium", 3, "[He] 2s1", "atom"],
+            ["Be", "Beryllium", 4, "[He] 2s2", "atom"],
+            ["B", "Boron", 5, "[He] 2s2 2p1", "atom"],
+            ["C", "Carbon", 6, "[He] 2s2 2p2", "atom"],
+            ["N", "Nitrogen", 7, "[He] 2s2 2p3", "atom"],
+            ["O", "Oxygen", 8, "[He] 2s2 2p4", "atom"],
+            ["F", "Fluorine", 9, "[He] 2s2 2p5", "atom"],
+            ["Ne", "Neon", 10, "[He] 2s2 2p6", "atom"],
+
+            ["Na", "Sodium", 11, "[Ne] 3s1", "atom"],
+            ["Mg", "Magnesium", 12, "[Ne] 3s2", "atom"],
+            ["Al", "Aluminium", 13, "[Ne] 3s2 3p1", "atom"],
+            ["Si", "Silicon", 14, "[Ne] 3s2 3p2", "atom"],
+            ["P", "Phosphorus", 15, "[Ne] 3s2 3p3", "atom"],
+            ["S", "Sulfur", 16, "[Ne] 3s2 3p4", "atom"],
+            ["Cl", "Chlorine", 17, "[Ne] 3s2 3p5", "atom"],
+            ["Ar", "Argon", 18, "[Ne] 3s2 3p6", "atom"],
+
+            ["K", "Potassium", 19, "[Ar] 4s1", "atom"],
+            ["Ca", "Calcium", 20, "[Ar] 4s2", "atom"],
+            ["Sc", "Scandium", 21, "[Ar] 3d1 4s2", "atom"],
+            ["Ti", "Titanium", 22, "[Ar] 3d2 4s2", "atom"],
+            ["V", "Vanadium", 23, "[Ar] 3d3 4s2", "atom"],
+            ["Cr", "Chromium", 24, "[Ar] 3d5 4s1", "exception"],
+            ["Mn", "Manganese", 25, "[Ar] 3d5 4s2", "atom"],
+            ["Fe", "Iron", 26, "[Ar] 3d6 4s2", "atom"],
+            ["Co", "Cobalt", 27, "[Ar] 3d7 4s2", "atom"],
+            ["Ni", "Nickel", 28, "[Ar] 3d8 4s2", "atom"],
+            ["Cu", "Copper", 29, "[Ar] 3d10 4s1", "exception"],
+            ["Zn", "Zinc", 30, "[Ar] 3d10 4s2", "atom"],
+
+            ["Ga", "Gallium", 31, "[Ar] 3d10 4s2 4p1", "atom"],
+            ["Ge", "Germanium", 32, "[Ar] 3d10 4s2 4p2", "atom"],
+            ["As", "Arsenic", 33, "[Ar] 3d10 4s2 4p3", "atom"],
+            ["Se", "Selenium", 34, "[Ar] 3d10 4s2 4p4", "atom"],
+            ["Br", "Bromine", 35, "[Ar] 3d10 4s2 4p5", "atom"],
+            ["Kr", "Krypton", 36, "[Ar] 3d10 4s2 4p6", "atom"],
+
+            /* NEGATIVE IONS */
+
+            ["N³⁻", "Nitride Ion", 7, "[Ne]", "ion"],
+            ["O²⁻", "Oxide Ion", 8, "[Ne]", "ion"],
+            ["F⁻", "Fluoride Ion", 9, "[Ne]", "ion"],
+            ["P³⁻", "Phosphide Ion", 15, "[Ar]", "ion"],
+            ["S²⁻", "Sulfide Ion", 16, "[Ar]", "ion"],
+            ["Cl⁻", "Chloride Ion", 17, "[Ar]", "ion"],
+            ["Br⁻", "Bromide Ion", 35, "[Kr]", "ion"],
+
+            /* POSITIVE IONS */
+
+            ["Li⁺", "Lithium Ion", 3, "[He]", "ion"],
+            ["Na⁺", "Sodium Ion", 11, "[Ne]", "ion"],
+            ["Mg²⁺", "Magnesium Ion", 12, "[Ne]", "ion"],
+            ["Al³⁺", "Aluminium Ion", 13, "[Ne]", "ion"],
+            ["K⁺", "Potassium Ion", 19, "[Ar]", "ion"],
+            ["Ca²⁺", "Calcium Ion", 20, "[Ar]", "ion"],
+
+            ["Cr³⁺", "Chromium(III) Ion", 24, "[Ar] 3d3", "ion"],
+            ["Mn²⁺", "Manganese(II) Ion", 25, "[Ar] 3d5", "ion"],
+            ["Fe²⁺", "Iron(II) Ion", 26, "[Ar] 3d6", "ion"],
+            ["Fe³⁺", "Iron(III) Ion", 26, "[Ar] 3d5", "ion"],
+            ["Co²⁺", "Cobalt(II) Ion", 27, "[Ar] 3d7", "ion"],
+            ["Ni²⁺", "Nickel(II) Ion", 28, "[Ar] 3d8", "ion"],
+            ["Cu⁺", "Copper(I) Ion", 29, "[Ar] 3d10", "ion"],
+            ["Cu²⁺", "Copper(II) Ion", 29, "[Ar] 3d9", "ion"],
+            ["Zn²⁺", "Zinc Ion", 30, "[Ar] 3d10", "ion"]
+
+        ];
+
+        /* NOBLE GAS CONFIGURATIONS */
+
+        const nobleGasCores = {
+
+            he: "1s2",
+
+            ne: "1s2 2s2 2p6",
+
+            ar: "1s2 2s2 2p6 3s2 3p6",
+
+            kr: "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6"
+
+        };
+
+        /* CONVERT ANSWERS INTO COMPARABLE FORMAT */
+
+        function normaliseConfiguration(input) {
+
+            const superscripts = {
+                "⁰": "0", "¹": "1", "²": "2",
+                "³": "3", "⁴": "4", "⁵": "5",
+                "⁶": "6", "⁷": "7", "⁸": "8",
+                "⁹": "9"
+            };
+
+            let value = input.toLowerCase()
+                .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,
+                    digit => superscripts[digit])
+                .replace(/[\s^]/g, "");
+
+            const core = value.match(/^\[([a-z]+)\]/);
+
+            if (core) {
+
+                if (!nobleGasCores[core[1]]) {
+                    return null;
+                }
+
+                value = nobleGasCores[core[1]]
+                    .replace(/\s/g, "") +
+                    value.slice(core[0].length);
+
+            }
+
+            const orbitalPattern =
+                /([1-7])([spdf])(\d{1,2})(?=[1-7][spdf]|$)/gy;
+
+            const capacities = {
+                s: 2,
+                p: 6,
+                d: 10,
+                f: 14
+            };
+
+            const orbitals = {};
+
+            let position = 0;
+
+            while (position < value.length) {
+
+                orbitalPattern.lastIndex = position;
+
+                const match = orbitalPattern.exec(value);
+
+                if (!match) return null;
+
+                const orbital = match[1] + match[2];
+
+                const electrons = Number(match[3]);
+
+                if (
+                    electrons > capacities[match[2]] ||
+                    Object.hasOwn(orbitals, orbital)
+                ) {
+                    return null;
+                }
+
+                orbitals[orbital] = electrons;
+
+                position = orbitalPattern.lastIndex;
+
+            }
+
+            if (position === 0) return null;
+
+            return Object.keys(orbitals)
+                .filter(key => orbitals[key] > 0)
+                .sort()
+                .map(key => key + orbitals[key])
+                .join(" ");
+
+        }
+
+        /* FORMAT SUPERSCRIPTS */
+
+        function prettyConfiguration(value) {
+
+            const superscripts = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+
+            return value.replace(
+                /([spdf])(\d+)/g,
+                function (_, orbital, number) {
+
+                    return orbital +
+                        number.split("")
+                        .map(n => superscripts[Number(n)])
+                        .join("");
+
+                }
+            );
+
+        }
+
+        /* TRAINER STATE */
+
+        let currentQuestion;
+
+        let questionPool = [];
+
+        let correct = 0;
+        let incorrect = 0;
+
+        let answered = false;
+
+        const mode = document.getElementById("trainer-mode");
+
+        const answerInput =
+            document.getElementById("electron-answer");
+
+        const feedback =
+            document.getElementById("electron-feedback");
+
+        const checkButton =
+            document.getElementById("check-electron-answer");
+
+        const showButton =
+            document.getElementById("show-electron-answer");
+
+        function updateScore() {
+
+            document.getElementById("correct-count")
+                .textContent = correct;
+
+            document.getElementById("incorrect-count")
+                .textContent = incorrect;
+
+            const total = correct + incorrect;
+
+            const accuracy = total
+                ? Math.round(correct / total * 100)
+                : 0;
+
+            document.getElementById("accuracy-count")
+                .textContent = accuracy + "%";
+
+        }
+
+        /* SHUFFLE QUESTIONS */
+
+        function refillQuestions() {
+
+            questionPool = electronQuestions.filter(q => {
+
+                if (mode.value === "all") return true;
+
+                if (mode.value === "atom") {
+                    return q[4] !== "ion";
+                }
+
+                return q[4] === mode.value;
+
+            });
+
+            for (
+                let i = questionPool.length - 1;
+                i > 0;
+                i--
+            ) {
+
+                const j = Math.floor(
+                    Math.random() * (i + 1)
+                );
+
+                [questionPool[i], questionPool[j]] =
+                    [questionPool[j], questionPool[i]];
+
+            }
+
+            if (
+                questionPool.length > 1 &&
+                questionPool[questionPool.length - 1]
+                    === currentQuestion
+            ) {
+
+                const last = questionPool.length - 1;
+
+                [questionPool[0], questionPool[last]] =
+                    [questionPool[last], questionPool[0]];
+
+            }
+
+        }
+
+        /* NEXT QUESTION */
+
+        function nextQuestion() {
+
+            if (questionPool.length === 0) {
+                refillQuestions();
+            }
+
+            currentQuestion = questionPool.pop();
+
+            answered = false;
+
+            answerInput.value = "";
+            answerInput.disabled = false;
+
+            checkButton.disabled = false;
+            showButton.disabled = false;
+
+            document.getElementById("question-symbol")
+                .textContent = currentQuestion[0];
+
+            document.getElementById("question-name")
+                .textContent = currentQuestion[1];
+
+            document.getElementById("question-number")
+                .textContent = currentQuestion[2];
+
+            document.getElementById("question-description")
+                .textContent =
+                    "Atomic number: " + currentQuestion[2];
+
+            feedback.className = "trainer-feedback";
+
+            feedback.textContent =
+                "Enter the ground-state electron configuration.";
+
+        }
+
+        /* EXPLANATIONS */
+
+        function getExplanation() {
+
+            const symbol = currentQuestion[0];
+
+            if (symbol === "Cr") {
+
+                return " Chromium has a half-filled 3d subshell.";
+
+            }
+
+            if (symbol === "Cu") {
+
+                return " Copper has a fully filled 3d subshell.";
+
+            }
+
+            if (
+                currentQuestion[4] === "ion" &&
+                currentQuestion[2] >= 21 &&
+                currentQuestion[2] <= 30
+            ) {
+
+                return " Remove 4s electrons before 3d electrons.";
+
+            }
+
+            return "";
+
+        }
+
+        function lockAnswer() {
+
+            answered = true;
+
+            answerInput.disabled = true;
+
+            checkButton.disabled = true;
+
+            showButton.disabled = true;
+
+        }
+
+        /* CHECK ANSWER */
+
+        document.getElementById("electron-form")
+            .addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+                if (answered) return;
+
+                const userAnswer =
+                    normaliseConfiguration(answerInput.value);
+
+                if (userAnswer === null) {
+
+                    feedback.className =
+                        "trainer-feedback feedback-wrong";
+
+                    feedback.textContent =
+                        "Invalid format. Try 1s2 2s2 2p6 or [Ne] 3s1.";
+
+                    return;
+
+                }
+
+                const expectedAnswer =
+                    normaliseConfiguration(currentQuestion[3]);
+
+                const solution =
+                    prettyConfiguration(currentQuestion[3]);
+
+                if (userAnswer === expectedAnswer) {
+
+                    correct++;
+
+                    feedback.className =
+                        "trainer-feedback feedback-correct";
+
+                    feedback.textContent =
+                        "Correct! " + solution +
+                        getExplanation();
+
+                } else {
+
+                    incorrect++;
+
+                    feedback.className =
+                        "trainer-feedback feedback-wrong";
+
+                    feedback.textContent =
+                        "Incorrect. Correct answer: " +
+                        solution + getExplanation();
+
+                }
+
+                lockAnswer();
+
+                updateScore();
+
+            });
+
+        /* SHOW ANSWER */
+
+        showButton.addEventListener("click", function () {
+
+            if (answered) return;
+
+            feedback.className = "trainer-feedback";
+
+            feedback.textContent =
+                "Answer: " +
+                prettyConfiguration(currentQuestion[3]) +
+                getExplanation();
+
+            lockAnswer();
+
+        });
+
+        document.getElementById("next-electron-question")
+            .addEventListener("click", nextQuestion);
+
+        /* CHANGE PRACTICE MODE */
+
+        mode.addEventListener("change", function () {
+
+            questionPool = [];
+
+            correct = 0;
+            incorrect = 0;
+
+            updateScore();
+
+            nextQuestion();
+
+        });
+
+        /* START TRAINER */
+
+        updateScore();
+
+        nextQuestion();
+
+    </script>
+
+</body>
+</html>
