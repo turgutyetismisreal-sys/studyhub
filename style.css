@@ -3706,6 +3706,60 @@ html {
     }
 
 }
+/* =====================================
+   ALKENE VISUALS
+===================================== */
+
+.alkene-visuals svg text {
+    fill: #e2e8f0;
+    font-size: 15px;
+    font-weight: 600;
+    text-anchor: middle;
+    dominant-baseline: middle;
+}
+
+.alkene-visuals svg .priority-group {
+    fill: #fbbf24;
+    font-weight: bold;
+}
+
+.alkene-visuals svg .priority-bond {
+    stroke: #fbbf24;
+}
+
+.alkene-visuals .carbocation-formula {
+    font-family: Consolas, monospace;
+    font-size: 22px;
+    line-height: 1.6;
+    color: #38bdf8;
+    background: #1e293b;
+    border-radius: 10px;
+    padding: 20px 10px;
+    text-align: left;
+    white-space: pre;
+    overflow-x: auto;
+}
+
+.alkene-visuals .organic-card {
+    min-width: 0;
+}
+
+.alkene-visuals .reaction-stage {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+
+    .alkene-visuals .carbocation-formula {
+        font-size: 18px;
+    }
+
+    .alkene-visuals .organic-formula {
+        font-size: 18px;
+    }
+
+}
+
 
 
 
