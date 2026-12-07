@@ -330,3 +330,271 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
+/* =====================================
+   STUDYHUB BOOKMARK SYSTEM
+===================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const BOOKMARK_KEY = "studyhub_bookmarks";
+
+    let bookmarks = {};
+
+    try {
+        const saved = JSON.parse(
+            localStorage.getItem(BOOKMARK_KEY)
+        );
+
+        if (saved && typeof saved === "object" &&
+            !Array.isArray(saved)) {
+
+            bookmarks = saved;
+
+        }
+
+    } catch (error) {
+        console.warn("Unable to load bookmarks.");
+    }
+
+    function saveBookmarks() {
+
+        try {
+
+            localStorage.setItem(
+                BOOKMARK_KEY,
+                JSON.stringify(bookmarks)
+            );
+
+            return true;
+
+        } catch (error) {
+
+            alert("Bookmarks could not be saved.");
+            return false;
+
+        }
+
+    }
+
+    const currentPage = window.location.pathname
+        .split("/")
+        .pop();
+
+    const isTopicPage =
+        /^chemistry-topic[1-5]\.html$/.test(currentPage);
+
+    /* ADD BOOKMARK BUTTONS TO LESSONS */
+
+    if (isTopicPage) {
+
+        const sections = document.querySelectorAll(
+            "main.lesson .note"
+        );
+
+        sections.forEach(function (section, index) {
+
+            const heading = section.querySelector(":scope > h2");
+
+            if (!heading) return;
+
+            const title = heading.textContent.trim();
+
+            if (
+                title === "Topic Navigation" ||
+                title === "Topic Progress" ||
+                title.toLowerCase().includes("quiz")
+            ) return;
+
+            if (!section.id) {
+
+                const slug = title.toLowerCase()
+                    .replace(/[^a-z0-9]+/g, "-")
+                    .replace(/^-|-$/g, "");
+
+                section.id = "bookmark-" + slug;
+
+                if (document.getElementById(section.id) !== section) {
+                    section.id += "-" + index;
+                }
+
+            }
+
+            const bookmarkId =
+                currentPage + "#" + section.id;
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.className = "bookmark-button";
+
+            function updateButton() {
+
+                const saved = Boolean(bookmarks[bookmarkId]);
+
+                button.textContent = saved
+                    ? "★ Bookmarked"
+                    : "☆ Save Bookmark";
+
+                button.classList.toggle("saved", saved);
+
+                button.setAttribute("aria-pressed", saved);
+
+            }
+
+            button.addEventListener("click", function () {
+
+                const previous = bookmarks[bookmarkId];
+
+                if (previous) {
+
+                    delete bookmarks[bookmarkId];
+
+                } else {
+
+                    bookmarks[bookmarkId] = {
+                        title: title,
+                        page: currentPage,
+                        section: section.id,
+                        date: new Date().toISOString()
+                    };
+
+                }
+
+                if (!saveBookmarks()) {
+
+                    if (previous) {
+                        bookmarks[bookmarkId] = previous;
+                    } else {
+                        delete bookmarks[bookmarkId];
+                    }
+
+                }
+
+                updateButton();
+
+            });
+
+            heading.insertAdjacentElement("afterend", button);
+
+            updateButton();
+
+        });
+
+        if (window.location.hash) {
+
+            const target = document.getElementById(
+                window.location.hash.slice(1)
+            );
+
+            if (target) {
+                target.scrollIntoView();
+            }
+
+        }
+
+    }
+
+    /* DASHBOARD BOOKMARK LIST */
+
+    const bookmarkList = document.getElementById(
+        "saved-bookmarks"
+    );
+
+    function renderBookmarks() {
+
+        if (!bookmarkList) return;
+
+        bookmarkList.replaceChildren();
+
+        const entries = Object.entries(bookmarks).filter(
+            ([id, item]) =>
+                item &&
+                typeof item.title === "string" &&
+                typeof item.section === "string" &&
+                /^chemistry-topic[1-5]\.html$/.test(item.page)
+        );
+
+        const count = document.getElementById("bookmark-count");
+
+        if (count) {
+            count.textContent =
+                entries.length + " saved sections";
+        }
+
+        if (entries.length === 0) {
+
+            const message = document.createElement("p");
+
+            message.textContent =
+                "No bookmarks yet. Save important sections while studying.";
+
+            bookmarkList.appendChild(message);
+
+            return;
+
+        }
+
+        entries.sort(function (a, b) {
+
+            return String(b[1].date)
+                .localeCompare(String(a[1].date));
+
+        });
+
+        entries.forEach(function ([id, bookmark]) {
+
+            const row = document.createElement("div");
+
+            row.className = "bookmark-item";
+
+            const link = document.createElement("a");
+
+            link.href =
+                bookmark.page + "#" +
+                encodeURIComponent(bookmark.section);
+
+            const topic = document.createElement("small");
+
+            topic.textContent = "CHEMISTRY — TOPIC " +
+                bookmark.page.match(/\d+/)[0];
+
+            const title = document.createElement("strong");
+
+            title.textContent = bookmark.title;
+
+            link.appendChild(topic);
+            link.appendChild(title);
+
+            const remove = document.createElement("button");
+
+            remove.type = "button";
+            remove.className = "remove-bookmark";
+            remove.textContent = "Remove";
+
+            remove.addEventListener("click", function () {
+
+                const previous = bookmarks[id];
+
+                delete bookmarks[id];
+
+                if (!saveBookmarks()) {
+                    bookmarks[id] = previous;
+                }
+
+                renderBookmarks();
+
+            });
+
+            row.appendChild(link);
+            row.appendChild(remove);
+
+            bookmarkList.appendChild(row);
+
+        });
+
+    }
+
+    renderBookmarks();
+
+});
+

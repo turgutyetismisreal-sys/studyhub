@@ -7,6 +7,7 @@ const backupKeys = {
     studyhub_quiz_history: "array",
     studyhub_chemistry_flashcards: "object",
     "studyhub_topic_progress": "object",
+    "studyhub_bookmarks": "object",
     studyhub_spaced_repetition: "object",
     studyhub_completed_papers: "array",
     studyhub_chemistry_unit1_progress: "array",
