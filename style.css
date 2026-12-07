@@ -3989,3 +3989,444 @@ html {
     }
 
 }
+
+/* =====================================
+   INTERACTIVE PERIODIC TABLE
+===================================== */
+
+.periodic-page .periodic-container {
+    width: 95%;
+    max-width: 1500px;
+    margin: 40px auto;
+}
+
+.periodic-page .periodic-header {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.periodic-page .periodic-header h1 {
+    color: #f1f5f9;
+    font-size: clamp(28px, 4vw, 46px);
+    margin: 15px 0;
+}
+
+.periodic-page .periodic-header p {
+    color: #94a3b8;
+}
+
+.periodic-page .periodic-header p:first-child {
+    color: #38bdf8;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+/* SEARCH CONTROLS */
+
+.periodic-page .periodic-controls {
+    display: flex;
+    gap: 12px;
+    margin: 25px 0 15px;
+}
+
+.periodic-page .periodic-controls input {
+    flex: 1;
+    min-width: 0;
+    background: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 16px;
+    color: white;
+}
+
+.periodic-page .periodic-controls button {
+    background: #2563eb;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 25px;
+    color: white;
+    cursor: pointer;
+}
+
+.periodic-page #element-count {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* ELEMENT COLOURS */
+
+.periodic-page .alkali {
+    background: #7f1d1d;
+}
+
+.periodic-page .alkaline {
+    background: #854d0e;
+}
+
+.periodic-page .transition {
+    background: #1e40af;
+}
+
+.periodic-page .post {
+    background: #155e75;
+}
+
+.periodic-page .metalloid {
+    background: #0f766e;
+}
+
+.periodic-page .nonmetal {
+    background: #166534;
+}
+
+.periodic-page .halogen {
+    background: #6b21a8;
+}
+
+.periodic-page .noble {
+    background: #4338ca;
+}
+
+.periodic-page .lanthanide {
+    background: #9d174d;
+}
+
+.periodic-page .actinide {
+    background: #7c2d12;
+}
+
+/* CATEGORY LEGEND */
+
+.periodic-page .periodic-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.periodic-page .legend-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #334155;
+    background: #0f172a;
+    color: #cbd5e1;
+    border-radius: 8px;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.periodic-page .legend-button.active {
+    border-color: #38bdf8;
+    background: #1e293b;
+}
+
+.periodic-page .legend-colour {
+    width: 13px;
+    height: 13px;
+    border-radius: 3px;
+}
+
+/* PERIODIC TABLE GRID */
+
+.periodic-page .periodic-scroll {
+    overflow-x: auto;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.periodic-page .periodic-grid {
+    display: grid;
+    grid-template-columns: repeat(18, minmax(0, 1fr));
+    grid-template-rows: 25px repeat(7, 82px)
+                        20px repeat(2, 82px);
+    gap: 5px;
+    min-width: 1150px;
+}
+
+.periodic-page .periodic-group-label {
+    color: #94a3b8;
+    font-size: 13px;
+    text-align: center;
+    align-self: center;
+}
+
+.periodic-page .element-cell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #ffffff25;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    padding: 5px 2px;
+    min-width: 0;
+    transition: opacity 0.2s, border-color 0.2s;
+}
+
+.periodic-page .element-cell:hover {
+    border-color: white;
+}
+
+.periodic-page .element-cell.selected {
+    outline: 2px solid #38bdf8;
+    outline-offset: -2px;
+}
+
+.periodic-page .element-cell.dimmed {
+    opacity: 0.15;
+}
+
+.periodic-page .element-cell:focus-visible {
+    outline: 3px solid white;
+}
+
+.periodic-page .element-number {
+    font-size: 10px;
+    align-self: flex-start;
+    margin-left: 4px;
+}
+
+.periodic-page .element-symbol {
+    font-size: 24px;
+    line-height: 1.2;
+}
+
+.periodic-page .element-name {
+    font-size: 8px;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.periodic-page .element-mass {
+    font-size: 10px;
+    margin-top: 3px;
+    opacity: 0.8;
+}
+
+.periodic-page .series-marker,
+.periodic-page .series-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    font-size: 13px;
+    background: #1e293b;
+    border-radius: 6px;
+}
+
+/* ELEMENT INFORMATION */
+
+.periodic-page .element-details {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 30px;
+    margin: 30px 0;
+}
+
+.periodic-page .element-detail-header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.periodic-page .large-element {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 110px;
+    height: 120px;
+    border: 1px solid #ffffff30;
+    border-radius: 12px;
+    color: white;
+    flex-shrink: 0;
+}
+
+.periodic-page .large-element strong {
+    font-size: 42px;
+}
+
+.periodic-page .large-element small,
+.periodic-page .large-element span {
+    font-size: 14px;
+}
+
+.periodic-page .element-detail-header h2 {
+    color: white;
+    font-size: 30px;
+    margin: 0 0 10px;
+}
+
+.periodic-page .element-detail-header p {
+    color: #94a3b8;
+}
+
+.periodic-page .element-property-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+    gap: 15px;
+}
+
+.periodic-page .element-property-grid > div {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.periodic-page .element-property-grid small,
+.periodic-page .element-configuration small {
+    display: block;
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.periodic-page .element-property-grid strong {
+    color: #e2e8f0;
+    font-size: 20px;
+}
+
+.periodic-page .element-configuration {
+    background: #172554;
+    border: 1px solid #1e40af;
+    padding: 22px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+.periodic-page .element-configuration strong {
+    color: #93c5fd;
+    font-size: 25px;
+    overflow-wrap: anywhere;
+}
+
+.periodic-page .element-note {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+/* EXAM GUIDE */
+
+.periodic-page .periodic-exam-guide {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 40px;
+}
+
+.periodic-page .periodic-exam-guide li {
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 600px) {
+
+    .periodic-page .periodic-container {
+        width: 94%;
+    }
+
+    .periodic-page .periodic-scroll {
+        padding: 10px;
+    }
+
+    .periodic-page .element-details {
+        padding: 18px;
+    }
+
+    .periodic-page .element-detail-header {
+        gap: 15px;
+    }
+
+    .periodic-page .element-detail-header h2 {
+        font-size: 23px;
+    }
+
+    .periodic-page .large-element {
+        width: 85px;
+        height: 100px;
+    }
+
+    .periodic-page .element-configuration strong {
+        font-size: 20px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .periodic-page .element-cell {
+        transition: none;
+    }
+
+}
+
+/* PERIODIC TABLE TOOL LINK */
+
+.periodic-tool-link {
+    margin: 35px auto;
+    width: 100%;
+    max-width: 1000px;
+}
+
+.periodic-tool-link > a {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 25px;
+    text-decoration: none;
+    color: #e2e8f0;
+}
+
+.periodic-tool-link > a:hover {
+    border-color: #38bdf8;
+}
+
+.periodic-tool-link h3 {
+    color: #e2e8f0;
+    margin: 0 0 10px;
+}
+
+.periodic-tool-link p {
+    color: #94a3b8;
+    margin: 0;
+    font-size: 14px;
+}
+
+.periodic-tool-link > a > span {
+    margin-left: auto;
+    color: #38bdf8;
+    font-size: 25px;
+}
+
+.periodic-tool-icon {
+    background: #166534;
+    color: white;
+    border: 1px solid #86efac;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+}

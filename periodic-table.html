@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Interactive Periodic Table | StudyHub</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="home-page periodic-page">
+
+    <nav class="modern-nav">
+        <h2>
+            <a href="index.html" class="logo">StudyHub.</a>
+        </h2>
+        <a href="chemistry-unit1.html">Chemistry Unit 1</a>
+    </nav>
+
+    <main class="periodic-container">
+
+        <header class="periodic-header">
+
+            <p>CHEMISTRY LEARNING TOOL</p>
+
+            <h1>Interactive Periodic Table</h1>
+
+            <p>
+                Explore all 118 elements and their
+                electronic structures.
+            </p>
+
+        </header>
+
+        <div class="periodic-controls">
+
+            <input type="search"
+                   id="element-search"
+                   aria-label="Search elements"
+                   placeholder="Search: Oxygen, O, 8...">
+
+            <button type="button" id="reset-elements">
+                Reset
+            </button>
+
+        </div>
+
+        <p id="element-count" aria-live="polite">
+            118 elements
+        </p>
+
+        <section id="periodic-legend"
+                 class="periodic-legend">
+        </section>
+
+        <div class="periodic-scroll">
+
+            <div id="periodic-grid"
+                 class="periodic-grid">
+            </div>
+
+        </div>
+
+        <section class="element-details"
+                 id="element-details"
+                 aria-live="polite">
+
+            <h2>Element Information</h2>
+
+            <p>Select any element to view its properties.</p>
+
+        </section>
+
+        <section class="periodic-exam-guide">
+
+            <h2>Periodic Table — Exam Tips</h2>
+
+            <ul>
+                <li>Atomic number equals the number of protons.</li>
+                <li>Neutral atoms contain equal numbers of protons and electrons.</li>
+                <li>Period number identifies the outermost occupied principal shell for main-group elements.</li>
+                <li>Main-group elements in the same group have similar valence electron configurations.</li>
+                <li>Relative atomic mass takes isotopic abundances into account.</li>
+            </ul>
+
+            <p>
+                IUPAC Groups 13–18 correspond to the
+                traditional main-group labels 3–7 and 0.
+            </p>
+
+        </section>
+
+    </main>
+
+    <script src="periodic-table.js"></script>
+
+</body>
+</html>
