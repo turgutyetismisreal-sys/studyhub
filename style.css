@@ -3182,5 +3182,169 @@ html {
     }
 
 }
+/* =====================================
+   POLARISATION AND IONIC RADIUS VISUALS
+===================================== */
+
+.polarisation-visuals .polarisation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.polarisation-visuals .polarisation-card {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 22px;
+    text-align: center;
+}
+
+.polarisation-visuals .polarisation-card h3 {
+    color: #e2e8f0;
+    font-size: 19px;
+    margin-top: 0;
+}
+
+.polarisation-visuals svg {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    margin: 20px auto;
+}
+
+.polarisation-visuals svg text {
+    fill: white;
+    font-size: 15px;
+    font-weight: bold;
+    text-anchor: middle;
+    dominant-baseline: middle;
+}
+
+.polarisation-visuals svg .diagram-caption {
+    fill: #94a3b8;
+    font-size: 13px;
+    font-weight: normal;
+}
+
+/* CATION COMPARISON */
+
+.polarisation-visuals .ion-comparison,
+.polarisation-visuals .anion-comparison {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    gap: 20px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 30px 15px;
+    margin: 25px 0;
+}
+
+.polarisation-visuals .ion-comparison > div,
+.polarisation-visuals .anion-comparison > div {
+    text-align: center;
+}
+
+.polarisation-visuals .ion-circle,
+.polarisation-visuals .anion-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0 auto 15px;
+}
+
+.polarisation-visuals .ion-circle {
+    background: #1d4ed8;
+    border: 2px solid #60a5fa;
+}
+
+.polarisation-visuals .sodium-ion {
+    width: 100px;
+    height: 100px;
+}
+
+.polarisation-visuals .magnesium-ion {
+    width: 75px;
+    height: 75px;
+}
+
+.polarisation-visuals .aluminium-ion {
+    width: 55px;
+    height: 55px;
+    font-size: 16px;
+}
+
+.polarisation-visuals .ion-comparison p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* ANION COMPARISON */
+
+.polarisation-visuals .anion-circle {
+    background: #166534;
+    border: 2px solid #86efac;
+}
+
+.polarisation-visuals .fluoride-ion {
+    width: 65px;
+    height: 65px;
+}
+
+.polarisation-visuals .chloride-ion {
+    width: 85px;
+    height: 85px;
+}
+
+.polarisation-visuals .bromide-ion {
+    width: 100px;
+    height: 100px;
+}
+
+.polarisation-visuals .iodide-ion {
+    width: 115px;
+    height: 115px;
+}
+
+.polarisation-visuals .anion-comparison span {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.polarisation-visuals .chemistry-order {
+    color: #38bdf8;
+    font-size: 23px;
+    font-weight: bold;
+    text-align: center;
+    padding: 15px 0;
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 600px) {
+
+    .polarisation-visuals .polarisation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .polarisation-visuals .polarisation-card {
+        padding: 15px;
+    }
+
+    .polarisation-visuals .chemistry-order {
+        font-size: 17px;
+    }
+
+}
+
 
 
