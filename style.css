@@ -4430,3 +4430,239 @@ html {
     font-weight: bold;
     text-align: center;
 }
+
+/* =====================================
+   STUDYHUB TOPIC PROGRESS SYSTEM
+===================================== */
+
+.unit-progress-overview {
+    box-sizing: border-box;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 30px;
+    margin: 35px auto;
+    max-width: 1000px;
+    width: 100%;
+}
+
+.unit-progress-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.unit-progress-header h2 {
+    color: #f1f5f9;
+    margin: 0 0 10px;
+}
+
+.unit-progress-header p {
+    color: #94a3b8;
+}
+
+.unit-progress-percentage {
+    color: #38bdf8;
+    font-size: 36px;
+    font-weight: 800;
+}
+
+/* PROGRESS BAR */
+
+.unit-progress-track {
+    display: block;
+    appearance: none;
+    width: 100%;
+    height: 15px;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #1e293b;
+    margin: 25px 0;
+}
+
+.unit-progress-track::-webkit-progress-bar {
+    background: #1e293b;
+    border-radius: 20px;
+}
+
+.unit-progress-track::-webkit-progress-value {
+    background: linear-gradient(90deg, #2563eb, #38bdf8);
+    border-radius: 20px;
+}
+
+.unit-progress-track::-moz-progress-bar {
+    background: #38bdf8;
+    border-radius: 20px;
+}
+
+/* CONTINUE STUDYING */
+
+.continue-study-button {
+    position: relative;
+    display: block;
+    background: #172554;
+    border: 1px solid #1e40af;
+    padding: 22px 50px 22px 22px;
+    border-radius: 12px;
+    color: #e2e8f0;
+    text-decoration: none;
+    margin: 25px 0;
+}
+
+.continue-study-button:hover {
+    border-color: #38bdf8;
+}
+
+.continue-study-button small {
+    display: block;
+    color: #38bdf8;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.continue-study-button strong {
+    font-size: 18px;
+}
+
+.continue-study-button > span {
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    font-size: 27px;
+    color: #38bdf8;
+}
+
+/* TOPIC LIST */
+
+.topic-progress-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.topic-progress-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 18px;
+    text-decoration: none;
+    color: #e2e8f0;
+}
+
+.topic-progress-row:hover {
+    border-color: #38bdf8;
+}
+
+.topic-progress-number {
+    color: #38bdf8;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.topic-progress-name {
+    flex: 1;
+    font-size: 14px;
+}
+
+.topic-status {
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.topic-status.completed {
+    background: #052e16;
+    color: #86efac;
+}
+
+.topic-status.in-progress {
+    background: #422006;
+    color: #fbbf24;
+}
+
+.topic-status.not-started {
+    background: #334155;
+    color: #cbd5e1;
+}
+
+/* COMPLETION BUTTON */
+
+.topic-completion {
+    text-align: center;
+    border: 1px solid #334155;
+}
+
+#completion-button {
+    background: #2563eb;
+    color: white;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 20px 0;
+}
+
+#completion-button:hover {
+    background: #1d4ed8;
+}
+
+#completion-button.topic-completed {
+    background: #166534;
+    color: #dcfce7;
+}
+
+.progress-return {
+    display: block;
+    color: #38bdf8;
+    text-decoration: none;
+    margin-top: 20px;
+}
+
+#progress-save-message {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 600px) {
+
+    .unit-progress-overview {
+        padding: 18px;
+    }
+
+    .unit-progress-percentage {
+        font-size: 28px;
+    }
+
+    .topic-progress-row {
+        flex-wrap: wrap;
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .topic-progress-name {
+        flex-basis: 75%;
+    }
+
+    .topic-status {
+        margin-left: 30px;
+    }
+
+    .continue-study-button strong {
+        font-size: 15px;
+    }
+
+}
