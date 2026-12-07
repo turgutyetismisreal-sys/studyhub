@@ -26,7 +26,324 @@
 </header>
 
 <main class="lesson">
+</header>
 
+<main class="lesson">
+
+    
+<div class="note molecular-visuals" id="molecular-geometry">
+
+    <h2>Molecular Shapes — Visual Guide</h2>
+
+    <p>
+        Electron pairs repel each other and arrange themselves
+        to minimise repulsion around the central atom.
+    </p>
+
+    <div class="molecule-grid">
+
+        <!-- LINEAR -->
+
+        <article class="molecule-card">
+            <h3>Linear</h3>
+
+            <svg viewBox="0 0 200 140">
+                <line x1="42" y1="65" x2="90" y2="65"/>
+                <line x1="42" y1="75" x2="90" y2="75"/>
+                <line x1="110" y1="65" x2="158" y2="65"/>
+                <line x1="110" y1="75" x2="158" y2="75"/>
+
+                <text x="30" y="70">O</text>
+                <text x="100" y="70" class="central-atom">C</text>
+                <text x="170" y="70">O</text>
+            </svg>
+
+            <div class="bond-angle">180°</div>
+            <p>Example: CO₂</p>
+            <p>2 bonding regions · 0 lone pairs</p>
+        </article>
+
+        <!-- TRIGONAL PLANAR -->
+
+        <article class="molecule-card">
+            <h3>Trigonal Planar</h3>
+
+            <svg viewBox="0 0 200 140">
+                <line x1="100" y1="60" x2="100" y2="27"/>
+                <line x1="90" y1="77" x2="50" y2="102"/>
+                <line x1="110" y1="77" x2="150" y2="102"/>
+
+                <text x="100" y="16">F</text>
+                <text x="100" y="70" class="central-atom">B</text>
+                <text x="40" y="110">F</text>
+                <text x="160" y="110">F</text>
+            </svg>
+
+            <div class="bond-angle">120°</div>
+            <p>Example: BF₃</p>
+            <p>3 bonding regions · 0 lone pairs</p>
+        </article>
+
+        <!-- TETRAHEDRAL -->
+
+        <article class="molecule-card">
+            <h3>Tetrahedral</h3>
+
+            <svg viewBox="0 0 200 140">
+                <line x1="92" y1="60" x2="50" y2="27"/>
+                <line x1="108" y1="60" x2="150" y2="27"/>
+
+                <polygon points="95,76 40,110 57,122"
+                         class="wedge-bond"/>
+
+                <line x1="108" y1="78" x2="150" y2="110"
+                      class="dashed-bond"/>
+
+                <text x="40" y="18">H</text>
+                <text x="160" y="18">H</text>
+                <text x="100" y="70" class="central-atom">C</text>
+                <text x="35" y="125">H</text>
+                <text x="165" y="120">H</text>
+            </svg>
+
+            <div class="bond-angle">109.5°</div>
+            <p>Example: CH₄</p>
+            <p>4 bonding regions · 0 lone pairs</p>
+        </article>
+
+        <!-- TRIGONAL PYRAMIDAL -->
+
+        <article class="molecule-card">
+            <h3>Trigonal Pyramidal</h3>
+
+            <svg viewBox="0 0 200 140">
+                <circle cx="94" cy="35" r="4" class="lone-pair"/>
+                <circle cx="106" cy="35" r="4" class="lone-pair"/>
+
+                <line x1="90" y1="77" x2="45" y2="105"/>
+
+                <line x1="110" y1="77" x2="155" y2="105"
+                      class="dashed-bond"/>
+
+                <polygon points="98,80 92,119 108,119"
+                         class="wedge-bond"/>
+
+                <text x="100" y="67" class="central-atom">N</text>
+                <text x="35" y="113">H</text>
+                <text x="165" y="113">H</text>
+                <text x="100" y="130">H</text>
+            </svg>
+
+            <div class="bond-angle">107°</div>
+            <p>Example: NH₃</p>
+            <p>3 bonding regions · 1 lone pair</p>
+        </article>
+
+        <!-- BENT -->
+
+        <article class="molecule-card">
+            <h3>Bent / V-shaped</h3>
+
+            <svg viewBox="0 0 200 140">
+                <circle cx="75" cy="35" r="4" class="lone-pair"/>
+                <circle cx="85" cy="28" r="4" class="lone-pair"/>
+                <circle cx="115" cy="28" r="4" class="lone-pair"/>
+                <circle cx="125" cy="35" r="4" class="lone-pair"/>
+
+                <line x1="90" y1="75" x2="45" y2="105"/>
+                <line x1="110" y1="75" x2="155" y2="105"/>
+
+                <text x="100" y="67" class="central-atom">O</text>
+                <text x="34" y="113">H</text>
+                <text x="166" y="113">H</text>
+            </svg>
+
+            <div class="bond-angle">104.5°</div>
+            <p>Example: H₂O</p>
+            <p>2 bonding regions · 2 lone pairs</p>
+        </article>
+
+        <!-- TRIGONAL BIPYRAMIDAL -->
+
+        <article class="molecule-card">
+            <h3>Trigonal Bipyramidal</h3>
+
+            <svg viewBox="0 0 200 140">
+                <line x1="100" y1="25" x2="100" y2="58"/>
+                <line x1="100" y1="82" x2="100" y2="115"/>
+                <line x1="40" y1="70" x2="88" y2="70"/>
+
+                <polygon points="110,68 155,40 163,52"
+                         class="wedge-bond"/>
+
+                <line x1="110" y1="76" x2="155" y2="100"
+                      class="dashed-bond"/>
+
+                <text x="100" y="13">Cl</text>
+                <text x="100" y="130">Cl</text>
+                <text x="100" y="70" class="central-atom">P</text>
+                <text x="26" y="70">Cl</text>
+                <text x="170" y="39">Cl</text>
+                <text x="170" y="106">Cl</text>
+            </svg>
+
+            <div class="bond-angle">90° · 120° · 180°</div>
+            <p>Example: gaseous PCl₅</p>
+            <p>5 bonding regions · 0 lone pairs</p>
+        </article>
+
+        <!-- OCTAHEDRAL -->
+
+        <article class="molecule-card">
+            <h3>Octahedral</h3>
+
+            <svg viewBox="0 0 200 140">
+                <line x1="100" y1="25" x2="100" y2="58"/>
+                <line x1="100" y1="82" x2="100" y2="115"/>
+                <line x1="38" y1="70" x2="88" y2="70"/>
+                <line x1="112" y1="70" x2="162" y2="70"/>
+
+                <polygon points="91,78 47,101 57,114"
+                         class="wedge-bond"/>
+
+                <line x1="109" y1="61" x2="145" y2="30"
+                      class="dashed-bond"/>
+
+                <text x="100" y="13">F</text>
+                <text x="100" y="130">F</text>
+                <text x="100" y="70" class="central-atom">S</text>
+                <text x="25" y="70">F</text>
+                <text x="175" y="70">F</text>
+                <text x="40" y="118">F</text>
+                <text x="155" y="20">F</text>
+            </svg>
+
+            <div class="bond-angle">90° · 180°</div>
+            <p>Example: SF₆</p>
+            <p>6 bonding regions · 0 lone pairs</p>
+        </article>
+
+    </div>
+
+    <h3>Bond Angle Comparison</h3>
+
+    <div class="angle-comparison">
+
+        <div>
+            <strong>CH₄</strong>
+            <span>109.5°</span>
+            <small>0 lone pairs</small>
+        </div>
+
+        <div>
+            <strong>NH₃</strong>
+            <span>107°</span>
+            <small>1 lone pair</small>
+        </div>
+
+        <div>
+            <strong>H₂O</strong>
+            <span>104.5°</span>
+            <small>2 lone pairs</small>
+        </div>
+
+    </div>
+
+    <div class="highlight">
+
+        <strong>Order of repulsion:</strong>
+
+        <p>
+            Lone pair–lone pair &gt;
+            lone pair–bonding pair &gt;
+            bonding pair–bonding pair
+        </p>
+
+        <p>
+            Lone pairs repel more strongly than bonding pairs,
+            causing smaller bond angles.
+        </p>
+
+    </div>
+
+    <h3>Molecular Polarity</h3>
+
+    <div class="molecule-grid">
+
+        <article class="molecule-card">
+
+            <h3>CO₂ — Non-polar</h3>
+
+            <div class="dipole-diagram">
+                O ← C → O
+            </div>
+
+            <p>
+                The C=O bonds are polar, but their bond
+                dipoles are equal and opposite.
+            </p>
+
+            <p>Net dipole moment = 0</p>
+
+        </article>
+
+        <article class="molecule-card">
+
+            <h3>H₂O — Polar</h3>
+
+            <div class="dipole-diagram">
+                O<br>
+                ↗ ↖<br>
+                H &nbsp;&nbsp; H
+            </div>
+
+            <p>
+                The O–H bonds are polar. Due to the bent shape,
+                the bond dipoles do not cancel.
+            </p>
+
+            <p>Net dipole moment ≠ 0</p>
+
+        </article>
+
+    </div>
+
+    <div class="highlight">
+
+        <strong>Exam technique:</strong>
+
+        <ol>
+            <li>Determine whether the bonds are polar.</li>
+            <li>Identify the molecular shape.</li>
+            <li>Determine whether the bond dipoles cancel.</li>
+            <li>State whether the molecule is polar or non-polar.</li>
+        </ol>
+
+    </div>
+
+    <h3>Exam Practice — 3 marks</h3>
+
+    <p>
+        Explain why the bond angle in ammonia is smaller
+        than the bond angle in methane.
+    </p>
+
+    <details>
+
+        <summary>Show Model Answer</summary>
+
+        <ol>
+            <li>Ammonia has one lone pair on the nitrogen atom.</li>
+            <li>Lone pair–bonding pair repulsion is greater than bonding pair–bonding pair repulsion.</li>
+            <li>This compresses the bond angle from 109.5° to approximately 107°.</li>
+        </ol>
+
+    </details>
+
+</div>
+
+
+    <!-- Mevcut ders notları -->
     <div class="note">
         <h2>Topic Navigation</h2>
 

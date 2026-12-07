@@ -2942,3 +2942,148 @@ html {
     }
 
 }
+/* =====================================
+   MOLECULAR GEOMETRY VISUALS
+===================================== */
+
+.molecular-visuals .molecule-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.molecular-visuals .molecule-card {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    transition: border-color 0.2s;
+}
+
+.molecular-visuals .molecule-card:hover {
+    border-color: #38bdf8;
+}
+
+.molecular-visuals .molecule-card h3 {
+    color: #e2e8f0;
+    font-size: 19px;
+    margin: 0 0 15px;
+}
+
+.molecular-visuals .molecule-card svg {
+    display: block;
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+    margin: 15px auto;
+}
+
+.molecular-visuals svg line {
+    stroke: #cbd5e1;
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.molecular-visuals svg text {
+    fill: #e2e8f0;
+    font-size: 17px;
+    font-weight: 600;
+    text-anchor: middle;
+    dominant-baseline: middle;
+}
+
+.molecular-visuals svg .central-atom {
+    fill: #38bdf8;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.molecular-visuals svg .lone-pair {
+    fill: #fbbf24;
+}
+
+.molecular-visuals svg .wedge-bond {
+    fill: #cbd5e1;
+}
+
+.molecular-visuals svg .dashed-bond {
+    stroke-dasharray: 4 5;
+}
+
+.molecular-visuals .bond-angle {
+    color: #38bdf8;
+    font-size: 24px;
+    font-weight: 800;
+    margin: 15px 0;
+}
+
+.molecular-visuals .molecule-card p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin: 6px 0;
+}
+
+.molecular-visuals .angle-comparison {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.molecular-visuals .angle-comparison > div {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    text-align: center;
+    padding: 20px 10px;
+}
+
+.molecular-visuals .angle-comparison strong {
+    display: block;
+    color: white;
+    font-size: 22px;
+}
+
+.molecular-visuals .angle-comparison span {
+    display: block;
+    color: #38bdf8;
+    font-size: 26px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.molecular-visuals .angle-comparison small {
+    color: #fbbf24;
+    font-size: 13px;
+}
+
+.molecular-visuals .dipole-diagram {
+    color: #38bdf8;
+    font-size: 30px;
+    line-height: 1.5;
+    padding: 25px 0;
+}
+
+@media (max-width: 600px) {
+
+    .molecular-visuals .molecule-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .molecular-visuals .angle-comparison {
+        gap: 8px;
+    }
+
+    .molecular-visuals .angle-comparison span {
+        font-size: 19px;
+    }
+
+    .molecular-visuals .angle-comparison small {
+        font-size: 11px;
+    }
+
+}
+
